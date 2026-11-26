@@ -62,6 +62,24 @@ nav button{background:var(--pill);color:#fff;border:0;border-radius:99px;padding
 @media(prefers-reduced-motion:reduce){.on .rise,.on .pop,.on .row u,.on .cut{animation:none;opacity:1;transform:none}.on .row.l{animation:none;opacity:.25}.on .row.w{animation:none;filter:drop-shadow(0 0 3px var(--gold))}}
 nav button:hover{background:#44709a}
 nav span{font-size:14px;min-width:48px;text-align:center}
+
+.sm .pill{font-size:calc(var(--u)*1.9);padding:calc(var(--u)*1.2) calc(var(--u)*2);margin-top:calc(var(--u)*1.3)}.sm h2.t{font-size:calc(var(--u)*3.8)}
+.sbar{display:flex;width:100%;margin-top:calc(var(--u)*4);height:calc(var(--u)*13);gap:calc(var(--u)*.6)}
+.seg{width:var(--w);border-radius:calc(var(--u)*1.2);display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:left;transform:scaleX(0);opacity:0}
+.seg b{font-size:calc(var(--u)*5.5);font-weight:800;line-height:1}.seg span{font-size:calc(var(--u)*1.9);font-weight:600}
+.seg.a{background:#2f6fa8}.seg.b{background:var(--gold);color:#00264d}
+.on .seg{animation:grow .8s var(--d) cubic-bezier(.2,.8,.2,1) forwards}@keyframes grow{to{transform:none;opacity:1}}
+.mapbox{display:flex;flex-direction:column;align-items:center;justify-content:center}.mapbox svg{width:100%;height:auto;max-height:calc(var(--u)*36)}
+.mapbox .cap{font-size:calc(var(--u)*1.35);color:#dfe6ee;margin-top:calc(var(--u)*.8);text-align:center;line-height:1.35}
+.mapbox .cap i{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-.1em;margin:0 .35em 0 .9em}
+#smap .p{fill:#3d78b0;stroke:#0b2f57;stroke-width:.7;opacity:0}#smap .p.sp{fill:var(--gold)}
+.on #smap .p{animation:fin .5s var(--d) ease forwards}.on #smap .p.sp{animation:fin .5s var(--d) ease forwards,glow 1s calc(var(--d) + .6s) ease-in-out 2}
+#smap text{font:800 17px Poppins,sans-serif;fill:#00264d;paint-order:stroke;stroke:#fff;stroke-width:3px;text-anchor:middle;opacity:0}.on #smap text{animation:fin .4s 2.4s forwards}
+@keyframes fin{to{opacity:1}}@keyframes glow{50%{filter:brightness(1.5) drop-shadow(0 0 6px #fff)}}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.1);width:100%}
+.tile{background:var(--pill);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1) calc(var(--u)*.8);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(var(--u)*6.6)}
+.tile b{font-size:calc(var(--u)*3.2);color:var(--gold);font-weight:800;line-height:1}.tile span{font-size:calc(var(--u)*1.45);font-weight:600;line-height:1.15}
+@media(prefers-reduced-motion:reduce){.on .seg,.on #smap .p,.on #smap text{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -72,11 +90,45 @@ nav span{font-size:14px;min-width:48px;text-align:center}
   <h1 class="h rise" style="--d:.2s">The Senate</h1>
   <h1 class="h g rise" style="--d:.4s">How is it elected?</h1>
   <div class="prow">
-    <div class="pill rise" style="--d:1s"><b>1.</b>How you vote</div>
-    <div class="pill rise" style="--d:1.3s"><b>2.</b>A very simple example</div>
+    <div class="pill rise" style="--d:1s"><b>1.</b>Who sits in the Senate</div>
+    <div class="pill rise" style="--d:1.3s"><b>2.</b>How you vote</div>
     <div class="pill rise" style="--d:1.6s"><b>3.</b>What if there is an alliance?</div>
   </div>
 </section>
+
+<section class="slide">
+  <p class="k rise">266 SENATORS</p>
+  <h2 class="t rise" style="--d:.2s">Two routes <span class="g">into the Senate</span></h2>
+  <div class="sbar"><div class="seg a" style="--w:78.2%;--d:.6s"><b>208</b><span>Elected by voters</span></div><div class="seg b" style="--w:21.8%;--d:1.2s"><b>58</b><span>Appointed</span></div></div>
+  <div class="prow">
+    <div class="pill rise" style="--d:1.8s"><b>208</b>chosen directly in the general election</div>
+    <div class="pill rise" style="--d:2.1s"><b>58</b>appointed by regional parliaments</div>
+    <div class="pill rise" style="--d:2.4s"><b>266</b>total this legislature · it can vary</div>
+  </div>
+</section>
+
+<section class="slide split sm">
+  <div>
+    <h2 class="t rise">Not every province <span class="g">elects 4</span></h2>
+    <div class="pill rise" style="--d:.6s"><b>47 × 4</b>mainland provinces = 188</div>
+    <div class="pill rise" style="--d:1s"><b>16</b>Balearics 5 + Canaries 11: seats are by island</div>
+    <div class="pill rise" style="--d:1.4s"><b>2 + 2</b>Ceuta and Melilla</div>
+    <div class="pill rise" style="--d:1.8s"><b>= 208</b>directly elected senators</div>
+  </div>
+  <div class="mapbox"><svg id="smap" viewBox="0 0 569 392" role="img" aria-label="Map of Spanish provinces: which do not elect four senators"></svg>
+    <p class="cap"><i style="background:#3d78b0"></i>4 senators<i style="background:var(--gold)"></i>Different number<br>Mallorca 3 · Menorca 1 · Ibiza-Formentera 1 · Gran Canaria 3 · Tenerife 3 · Fuerteventura, Lanzarote, La Palma, La Gomera and El Hierro 1 each</p></div>
+</section>
+
+<section class="slide split sm">
+  <div>
+    <h2 class="t rise">The <span class="g">58</span> appointed senators</h2>
+    <div class="pill rise" style="--d:.5s"><b>1 +</b>one per million inhabitants, per community</div>
+    <div class="pill rise" style="--d:.9s"><b>▸</b>Appointed by each regional parliament, in proportion to its seats</div>
+    <div class="pill rise" style="--d:1.3s"><b>▸</b>Term follows the regional legislature, not the general election</div>
+  </div>
+  <div class="tiles"><div class="tile pop" style="--d:0.50s"><b>9</b><span>Andalucía</span></div><div class="tile pop" style="--d:0.59s"><b>8</b><span>Cataluña</span></div><div class="tile pop" style="--d:0.68s"><b>7</b><span>Madrid</span></div><div class="tile pop" style="--d:0.77s"><b>6</b><span>C. Valenciana</span></div><div class="tile pop" style="--d:0.86s"><b>3</b><span>Galicia</span></div><div class="tile pop" style="--d:0.95s"><b>3</b><span>Castilla y León</span></div><div class="tile pop" style="--d:1.04s"><b>3</b><span>Castilla-La Mancha</span></div><div class="tile pop" style="--d:1.13s"><b>3</b><span>País Vasco</span></div><div class="tile pop" style="--d:1.22s"><b>3</b><span>Canarias</span></div><div class="tile pop" style="--d:1.31s"><b>2</b><span>Aragón</span></div><div class="tile pop" style="--d:1.40s"><b>2</b><span>Asturias</span></div><div class="tile pop" style="--d:1.49s"><b>2</b><span>Baleares</span></div><div class="tile pop" style="--d:1.58s"><b>2</b><span>Extremadura</span></div><div class="tile pop" style="--d:1.67s"><b>2</b><span>Murcia</span></div><div class="tile pop" style="--d:1.76s"><b>1</b><span>Cantabria</span></div><div class="tile pop" style="--d:1.85s"><b>1</b><span>La Rioja</span></div><div class="tile pop" style="--d:1.94s"><b>1</b><span>Navarra</span></div></div>
+</section>
+
 
 <section class="slide split">
   <div>
@@ -153,7 +205,12 @@ nav span{font-size:14px;min-width:48px;text-align:center}
 </div>
 <nav><button id="p" aria-label="Previous slide">◀</button><span id="n"></span><button id="x" aria-label="Next slide">▶</button></nav>
 
+<script src="province-geometry.js"></script>
 <script>
+var LAB=[["Las Palmas", 5, 135.0, 347.2], ["Santa Cruz de Tenerife", 6, 45.3, 359.3], ["Illes Balears", 5, 512.7, 184.7], ["Ceuta", 2, 255.0, 330.0], ["Melilla", 2, 334.0, 355.0]];
+(function(){var svg=document.getElementById("smap"),SP={"Illes Balears":1,"Las Palmas":1,"Santa Cruz de Tenerife":1,"Ceuta":1,"Melilla":1},h="";
+(window.PROVINCE_GEOMETRY||[]).forEach(function(p,i){var sp=SP[p.name]?" sp":"",d=(sp?1.0+i*.01:.3+i*.02).toFixed(2),a="";for(var k in p.attrs)a+=" "+k+'="'+(p.tag=="circle"&&k=="r"?9:p.attrs[k])+'"';h+="<"+p.tag+a+' class="p'+sp+'" style="--d:'+d+'s"><title>'+p.name+"</title></"+p.tag+">"});
+LAB.forEach(function(l){h+='<text x="'+l[2]+'" y="'+(l[3]+(l[0]=="Ceuta"||l[0]=="Melilla"?-14:6))+'">'+l[1]+"</text>"});svg.innerHTML=h})();
 var C={A:'var(--A)',B:'var(--B)',C:'var(--C)',D:'var(--D)',BD:'linear-gradient(90deg,var(--B),var(--D))'};
 function rows(id,list){
   var h='';

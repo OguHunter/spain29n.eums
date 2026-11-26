@@ -1,14 +1,36 @@
 'use strict';
 /* V8.1 addon (after app.js): fluid page entrances, falling investiture blocks, count-ups, arc sweeps, presentation mode. */
 (()=>{
-const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let govShown=false;const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ease=t=>1-Math.pow(1-t,3),EZ='cubic-bezier(.22,.8,.2,1)';let tok=0;
 function count(node,from,to,fmtf,ms=420){const my=++tok;if(rm()||!isFinite(from)||from===to){node.textContent=fmtf(to);return}
  const t0=performance.now();(function f(n){if(my!==tok)return;const t=Math.min(1,(n-t0)/ms);node.textContent=fmtf(from+(to-from)*ease(t));if(t<1)requestAnimationFrame(f)})(t0)}
 const sweep=()=>{if(rm())return;$$('#hemicycle .coal-dot').forEach((p,i)=>{p.setAttribute('pathLength','1');p.animate([{strokeDasharray:'0 1'},{strokeDasharray:'1 1'}],{duration:520,delay:i*28,easing:EZ,fill:'backwards'})})};
 const enter=()=>{if(rm())return;$$('#app .hero,#app .card,#app .sourcegroup').slice(0,8).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*60,easing:EZ,fill:'backwards'}))};
-const bp=window.page;window.page=function(){bp();enter();if($('#hemicycle'))sweep()};
-const br=window.redraw;window.redraw=function(fn){br(fn);if(fn===window.coalitionPage)sweep()};
+const bp=window.page;window.page=function(){govShown=false;bp();enter();if($('#hemicycle'))sweep()};
+const br=window.redraw;
+const num=t=>{const m=String(t).match(/^([+−-]?)(\d[\d,]*\.?\d*)(.*)$/);return m?{v:parseFloat(m[2].replace(/,/g,'')),d:(m[2].split('.')[1]||'').length,pre:m[1],suf:m[3]}:null};
+function capture(){const cs=s=>[...document.querySelectorAll(s)];return{had:!!$('#turnout-balance'),
+ pts:new Map(cs('#turnout-balance [data-point]').map(e=>[e.dataset.point,e.getAttribute('opacity')||'1'])),
+ lbl:new Map(cs('#turnout-balance [data-ylabel]').map(e=>[e.dataset.ylabel,e.getAttribute('opacity')||'1'])),
+ chips:new Map(cs('.year-chip').map(e=>{const k=getComputedStyle(e);return[e.dataset.year,{on:e.classList.contains('on'),bg:k.backgroundColor,col:k.color}]})),
+ met:new Map(cs('.metric').map(e=>[e.querySelector('small')?.textContent,e.querySelector('strong')?.textContent])),
+ trend:(l=>l?['x1','y1','x2','y2'].map(a=>+l.getAttribute(a)):null)($('#turnout-balance line[clip-path]'))}}
+function post(p){if(rm())return;const D={duration:380,easing:EZ};
+ $$('#turnout-balance [data-point]').forEach(e=>{const o=p.pts.get(e.dataset.point),n=e.getAttribute('opacity')||'1';if(o&&o!==n)e.animate([{opacity:o},{opacity:n}],D)});
+ $$('#turnout-balance [data-ylabel]').forEach(e=>{const o=p.lbl.get(e.dataset.ylabel),n=e.getAttribute('opacity')||'1';if(o&&o!==n)e.animate([{opacity:o},{opacity:n}],D)});
+ $$('.year-chip').forEach(e=>{const o=p.chips.get(e.dataset.year);if(o&&o.on!==e.classList.contains('on')){const k=getComputedStyle(e);e.animate([{backgroundColor:o.bg,color:o.col,transform:'scale(.88)'},{backgroundColor:k.backgroundColor,color:k.color,transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.3,1.4,.5,1)'})}});
+ $$('.metric').forEach(e=>{const st=e.querySelector('strong'),o=num(p.met.get(e.querySelector('small')?.textContent)||''),n=num(st?.textContent||'');if(!st)return;st.dataset.v8=1;if(!o||!n||o.v===n.v)return;
+  const t0=performance.now(),my=st._t=Symbol();(function f(now){if(st._t!==my||!st.isConnected)return;const t=Math.min(1,(now-t0)/520),v=o.v+(n.v-o.v)*ease(t);st.textContent=n.pre+v.toLocaleString('en-GB',{minimumFractionDigits:n.d,maximumFractionDigits:n.d})+n.suf;if(t<1)requestAnimationFrame(f)})(t0)});
+ const L=$('#turnout-balance line[clip-path]');
+ if(L){if(p.trend){const to=['x1','y1','x2','y2'].map(a=>+L.getAttribute(a)),t0=performance.now();(function f(now){if(!L.isConnected)return;const t=Math.min(1,(now-t0)/480);['x1','y1','x2','y2'].forEach((a,i)=>L.setAttribute(a,p.trend[i]+(to[i]-p.trend[i])*ease(t)));if(t<1)requestAnimationFrame(f)})(t0)}else L.animate([{opacity:0},{opacity:1}],{duration:380,delay:80,fill:'backwards'})}
+ if(!p.had)$$('#turnout-balance .forecast-guide').forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:450,delay:150,fill:'backwards'}))}
+window.redraw=function(fn){const pre=capture();br(fn);if(fn===window.coalitionPage)sweep();post(pre)};
+document.addEventListener('click',e=>{const c=e.target.closest('.year-chip'),pr=e.target.closest('[data-yf]');if(!c&&!pr)return;
+ const all=$$('.year-chip').map(x=>x.dataset.year);
+ if(c){const y=c.dataset.year;if(h.off.has(y))h.off.delete(y);else{if(all.length-h.off.size<=1){if(!rm())c.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220});return}h.off.add(y)}}
+ else{const v=pr.dataset.yf;h.off.clear();if(v!=='all'){const[a,b]=v.split('-').map(Number);all.forEach(y=>{const n=parseInt(y);if(n<a||n>b)h.off.add(y)})}}
+ window.redraw(historyPage)});
 let prevC=null;const bc=window.coalResult;
 window.coalResult=function(){const t=$('#hemicycle text[font-size="54"]'),prev=t?parseFloat(t.textContent):null,pm=t?t.textContent.includes('%'):false;bc();
  const n=$('#hemicycle text[font-size="54"]');if(!n)return;const to=parseFloat(n.textContent),pct=n.textContent.includes('%');
@@ -16,20 +38,22 @@ window.coalResult=function(){const t=$('#hemicycle text[font-size="54"]'),prev=t
  if(!rm())$('.coal-big strong')?.animate([{transform:'scale(1.06)'},{transform:'none'}],{duration:260,easing:'ease-out'})};
 /* investiture: clearer tooltips + blocks fall into each column */
 const STATUS={'abstentions':'ABSTAINED','external yes votes':'Voted YES · outside government','government yes votes':'Voted YES · governing party','government seats':'Governing party seats'};
-function polishGov(svg){const gs=[...svg.querySelectorAll('g[clip-path]')];
- gs.forEach((g,i)=>{let j=0;[...g.children].forEach(el=>{
+function polishGov(svg){svg.removeAttribute('data-wait');svg.closest('.card')?.querySelectorAll('.gov-legend.on,.gov-note.on').forEach(e=>{if(!rm())e.animate([{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:320,easing:EZ})});const first=!govShown;govShown=true;const gs=[...svg.querySelectorAll('g[clip-path]')];
+ gs.forEach((g,i)=>{let j=0,go=first;[...g.children].forEach(el=>{
   if(el.matches('rect[data-tip]')){const L=el.dataset.tip.split('\n'),m=(L[1]||'').match(/^(.+?): (\d+) (.*)$/);
-   if(m){const t=`${m[1]} · ${m[2]} seats\n${STATUS[m[3]]||m[3]}\n${L[0]}`;el.dataset.tip=t;el.setAttribute('aria-label',t.replace(/\n/g,'. '))}}
-  const blk=el.matches('rect[data-tip]');if(blk)j++;
-  if(!rm())el.animate([{transform:'translateY(-340px)'},{transform:'translateY(0)'}],{duration:560,delay:i*26+Math.max(0,j-1)*48,easing:'cubic-bezier(.3,1.25,.55,1)',fill:'backwards'})})})}
+   if(m){const t=`${m[1]} · ${m[2]} seats\n${STATUS[m[3]]||m[3]}\n${L[0]}`;el.dataset.tip=t;el.setAttribute('aria-label',t.replace(/\n/g,'. '));
+    go=first||m[3]==='abstentions'||m[3]==='external yes votes'}j++}
+  /* first view: everything falls; later toggles: only the newly added investiture blocks fall, government bars stay put */
+  if(go&&!rm())el.animate([{transform:'translateY(-340px)'},{transform:'translateY(0)'}],{duration:560,delay:i*26+Math.max(0,j-1)*48,easing:'cubic-bezier(.3,1.25,.55,1)',fill:'backwards'})})})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);polishGov(e.target)}}),{threshold:.35});
+function watch(g){g.dataset.v8=1;const r=g.getBoundingClientRect(),vis=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(r.height>0&&vis>=.35*r.height)polishGov(g);else{g.setAttribute('data-wait','');io.observe(g)}}
 function metrics(root){root.querySelectorAll('.metric strong').forEach(el=>{if(el.dataset.v8)return;el.dataset.v8=1;const m=el.textContent.match(/^([+−-]?)(\d[\d,]*\.?\d*)(.*)$/);if(!m||rm())return;
  const to=parseFloat(m[2].replace(/,/g,'')),d=(m[2].split('.')[1]||'').length,t0=performance.now();(function f(n){if(!el.isConnected)return;const t=Math.min(1,(n-t0)/700),v=to*ease(t);el.textContent=m[1]+v.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})+m[3];if(t<1)requestAnimationFrame(f)})(t0)})}
 function guides(root){root.querySelectorAll('#turnout-balance .forecast-guide,#turnout-balance line[clip-path]').forEach(l=>{if(!l.dataset.v8){l.dataset.v8=1;if(!rm())l.animate([{opacity:0},{opacity:1}],{duration:450,delay:150,fill:'backwards'})}})}
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;
- const g=n.id==='government-history'?n:n.querySelector?.('#government-history');if(g&&!g.dataset.v8){g.dataset.v8=1;io.observe(g)}
- metrics(n);guides(n)}}).observe($('#app'),{childList:true,subtree:true});
-{const g=$('#government-history');if(g){g.dataset.v8=1;io.observe(g)}}
+ const g=n.id==='government-history'?n:n.querySelector?.('#government-history');if(g&&!g.dataset.v8)watch(g)
+ metrics(n)}}).observe($('#app'),{childList:true,subtree:true});
+{const g=$('#government-history');if(g)watch(g)}
 /* presentation mode */
 function pm(on){document.body.classList.toggle('pm',on===undefined?!document.body.classList.contains('pm'):on);
  if(document.body.classList.contains('pm'))document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen?.()}
@@ -41,5 +65,5 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.tar
  if(e.key==='p'||e.key==='P')pm();else if(e.key==='Escape'&&document.body.classList.contains('pm'))pm(false);
  else if(/^[1-9]$/.test(e.key)&&pages[+e.key-1])location.hash=pages[+e.key-1]});
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.classList.contains('party-logo'))i.style.visibility='hidden'},true);
-enter();metrics(document);guides(document);
+enter();metrics(document);
 })();

@@ -33,8 +33,25 @@ body.pm .top,body.pm footer,body.pm .hero{display:none}body.pm #app{max-width:no
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* V8.1: bigger turnout-vs-balance chart, investiture hover */
-.history-card:has(#turnout-balance) #history-chart .chart{max-height:max(430px,calc(100vh - 340px))!important;width:auto;max-width:100%}
+.history-card:has(#turnout-balance) #history-chart .chart{max-height:max(400px,calc(100vh - 395px))!important;width:auto;max-width:100%}
 @media(max-width:600px){.history-card:has(#turnout-balance) #history-chart .chart{max-height:none!important;width:100%}}
 #government-history:has(.hoverable:hover) .hoverable:not(:hover){opacity:.42}
 #government-history .hoverable{transition:opacity .18s,filter .18s}#government-history .hoverable:hover{filter:brightness(1.25) drop-shadow(0 0 3px rgba(234,176,15,.9))}
 #tooltip b{color:var(--gold)}
+
+/* investiture legend/note keep their space permanently; they only fade in when needed */
+.gov-legend:not(.on),.gov-note:not(.on){visibility:hidden;opacity:0;pointer-events:none}
+#government-history[data-wait] g[clip-path]{visibility:hidden}
+
+/* year filter for turnout vs balance */
+.year-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 10px;padding:9px 12px;background:rgba(255,255,255,.045);border:1px solid rgba(105,178,202,.28);border-radius:12px}
+.yf-head{display:flex;align-items:center;gap:10px}.yf-head b{font-size:14px;letter-spacing:.02em}
+.yf-count{background:var(--gold);color:#00264d;font-weight:700;font-size:12px;border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.yf-warn{color:#ffb4bc;font-size:12px;font-weight:600}
+.yf-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}
+.year-chip,.yf-presets button{border:1px solid rgba(105,178,202,.45);background:transparent;color:#cfe3f1;border-radius:8px;padding:5px 11px;font:600 13px Poppins,Arial,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.year-chip.on{background:var(--gold);border-color:var(--gold);color:#00264d}
+.year-chip:not(.on){opacity:.5}
+.year-chip:hover,.yf-presets button:hover{border-color:var(--gold)}
+.yf-presets{display:flex;gap:6px}.yf-presets button{color:var(--gold);border-color:rgba(234,176,15,.5)}.yf-presets button:hover{background:rgba(234,176,15,.15)}
+@media(max-width:820px){.year-chip,.yf-presets button{min-height:40px;padding:6px 12px}}
