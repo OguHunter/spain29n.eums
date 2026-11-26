@@ -1,0 +1,118 @@
+{
+  "source": "https://electomania.es/electopromedio-final-el-psoe-se-alimenta-de-frente-amplio-mientras-pp-y-vox-bajan-a-189-escanos/",
+  "date": "23 November 2026",
+  "rows": [
+    [
+      "PP",
+      129,
+      31.3,
+      "PP",
+      "PP"
+    ],
+    [
+      "PSOE",
+      117,
+      28.7,
+      "PSOE",
+      "PSOE"
+    ],
+    [
+      "Vox",
+      60,
+      18.1,
+      "Vox",
+      "Vox"
+    ],
+    [
+      "ERC",
+      10,
+      2.5,
+      "ERC",
+      "ERC"
+    ],
+    [
+      "FA",
+      8,
+      5.4,
+      "Frente Amplio",
+      "FA"
+    ],
+    [
+      "EH Bildu",
+      7,
+      1.6,
+      "EH Bildu",
+      "Bildu"
+    ],
+    [
+      "Junts",
+      5,
+      1.3,
+      "Junts",
+      "Junts"
+    ],
+    [
+      "PNV",
+      3,
+      0.7,
+      "PNV",
+      "PNV"
+    ],
+    [
+      "Compromís",
+      3,
+      1.5,
+      "Compromís – FV",
+      "FA_VALENCIA"
+    ],
+    [
+      "AA",
+      3,
+      1.6,
+      "Adelante Andalucía",
+      "A.And"
+    ],
+    [
+      "BNG",
+      2,
+      0.9,
+      "BNG",
+      "BNG"
+    ],
+    [
+      "UPN",
+      2,
+      0.4,
+      "UPN",
+      null
+    ],
+    [
+      "CC",
+      1,
+      0.4,
+      "CC",
+      "CC-Ican"
+    ],
+    [
+      "Podemos",
+      0,
+      1,
+      "Podemos",
+      "Podemos"
+    ],
+    [
+      "SALF",
+      0,
+      2,
+      "SALF",
+      "SALF"
+    ],
+    [
+      "Other",
+      0,
+      2.6,
+      "Other votes",
+      null
+    ]
+  ]
+}
