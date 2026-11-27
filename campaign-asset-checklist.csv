@@ -1,85 +1,85 @@
 ﻿kind,id,party,status,path,language,notes
 current logo,PP,People’s Party,embedded fallback,PP,,
-poster,PP,People’s Party,received,campaign-assets/posters/PP-1.jpg,es,Main campaign poster
-poster,PP,People’s Party,received,campaign-assets/posters/UPN-1.jpg,es,Joint UPN–PP campaign poster
-poster,PP,People’s Party,received,campaign-assets/posters/PP-2.jpg,en,English-language campaign poster
-poster,PP,People’s Party,received,campaign-assets/posters/UPN-2.jpg,en,English-language joint UPN–PP poster
+poster,PP,People’s Party,received,poster-PP-1.jpg,es,Main campaign poster
+poster,PP,People’s Party,received,poster-UPN-1.jpg,es,Joint UPN–PP campaign poster
+poster,PP,People’s Party,received,poster-PP-2.jpg,en,English-language campaign poster
+poster,PP,People’s Party,received,poster-UPN-2.jpg,en,English-language joint UPN–PP poster
 current logo,PSOE,Spanish Socialist Workers’ Party,embedded fallback,PSOE,,
-poster,PSOE,Spanish Socialist Workers’ Party,received,campaign-assets/posters/PSOE-1.jpg,es,Main campaign poster
-poster,PSOE,Spanish Socialist Workers’ Party,received,campaign-assets/posters/PSOE-2.jpg,ca,PSC · Catalan campaign poster
-poster,PSOE,Spanish Socialist Workers’ Party,received,campaign-assets/posters/PSOE-3.jpg,en,English-language campaign poster
+poster,PSOE,Spanish Socialist Workers’ Party,received,poster-PSOE-1.jpg,es,Main campaign poster
+poster,PSOE,Spanish Socialist Workers’ Party,received,poster-PSOE-2.jpg,ca,PSC · Catalan campaign poster
+poster,PSOE,Spanish Socialist Workers’ Party,received,poster-PSOE-3.jpg,en,English-language campaign poster
 current logo,Vox,Vox,embedded fallback,Vox,,
-poster,Vox,Vox,received,campaign-assets/posters/Vox-1.jpg,es,Main campaign poster
-poster,Vox,Vox,received,campaign-assets/posters/Vox-2.jpg,en,English-language campaign poster
+poster,Vox,Vox,received,poster-Vox-1.jpg,es,Main campaign poster
+poster,Vox,Vox,received,poster-Vox-2.jpg,en,English-language campaign poster
 current logo,FA,Frente Amplio,embedded fallback,FA,,
-poster,FA,Frente Amplio,received,campaign-assets/posters/FA-1.jpg,ca,Comuns – Front Ampli · Catalan candidate poster
-poster,FA,Frente Amplio,received,campaign-assets/posters/FA-2.jpg,es,Typography campaign poster
-poster,FA,Frente Amplio,received,campaign-assets/posters/FA-3.jpg,en,Comuns – Front Ampli · English-language version
-poster,FA,Frente Amplio,received,campaign-assets/posters/FA-4.jpg,en,Frente Amplio · English-language version
+poster,FA,Frente Amplio,received,poster-FA-1.jpg,ca,Comuns – Front Ampli · Catalan candidate poster
+poster,FA,Frente Amplio,received,poster-FA-2.jpg,es,Typography campaign poster
+poster,FA,Frente Amplio,received,poster-FA-3.jpg,en,Comuns – Front Ampli · English-language version
+poster,FA,Frente Amplio,received,poster-FA-4.jpg,en,Frente Amplio · English-language version
 current logo,Podemos,Podemos,embedded fallback,Podemos,,
-poster,Podemos,Podemos,received,campaign-assets/posters/Podemos-1.jpg,es,Main campaign poster
-poster,Podemos,Podemos,received,campaign-assets/posters/Podemos-2.jpg,en,English-language campaign poster
+poster,Podemos,Podemos,received,poster-Podemos-1.jpg,es,Main campaign poster
+poster,Podemos,Podemos,received,poster-Podemos-2.jpg,en,English-language campaign poster
 current logo,SALF,Se Acabó la Fiesta,embedded fallback,SALF,,
-poster,SALF,Se Acabó la Fiesta,received,campaign-assets/posters/SALF-1.jpg,es,Campaign fundraising artwork
-poster,SALF,Se Acabó la Fiesta,received,campaign-assets/posters/SALF-2.jpg,es,Portrait poster with QR code
-poster,SALF,Se Acabó la Fiesta,received,campaign-assets/posters/SALF-3.jpg,en,English-language fundraising poster
+poster,SALF,Se Acabó la Fiesta,received,poster-SALF-1.jpg,es,Campaign fundraising artwork
+poster,SALF,Se Acabó la Fiesta,received,poster-SALF-2.jpg,es,Portrait poster with QR code
+poster,SALF,Se Acabó la Fiesta,received,poster-SALF-3.jpg,en,English-language fundraising poster
 current logo,ERC,Esquerra Republicana de Catalunya,embedded fallback,ERC,,
-poster,ERC,Esquerra Republicana de Catalunya,received,campaign-assets/posters/ERC-1.jpg,ca,Main campaign poster
+poster,ERC,Esquerra Republicana de Catalunya,received,poster-ERC-1.jpg,ca,Main campaign poster
 current logo,Junts,Junts per Catalunya,embedded fallback,Junts,,
-poster,Junts,Junts per Catalunya,received,campaign-assets/posters/Junts-1.jpg,ca,Main campaign poster
-poster,Junts,Junts per Catalunya,received,campaign-assets/posters/Junts-2.jpg,en,English-language candidate poster
+poster,Junts,Junts per Catalunya,received,poster-Junts-1.jpg,ca,Main campaign poster
+poster,Junts,Junts per Catalunya,received,poster-Junts-2.jpg,en,English-language candidate poster
 current logo,Bildu,EH Bildu,embedded fallback,Bildu,,
-poster,Bildu,EH Bildu,received,campaign-assets/posters/Bildu-1.jpg,eu,Candidate campaign poster
-poster,Bildu,EH Bildu,received,campaign-assets/posters/Bildu-2.jpg,en,English-language candidate poster
+poster,Bildu,EH Bildu,received,poster-Bildu-1.jpg,eu,Candidate campaign poster
+poster,Bildu,EH Bildu,received,poster-Bildu-2.jpg,en,English-language candidate poster
 current logo,PNV,EAJ-PNV,embedded fallback,PNV,,
-poster,PNV,EAJ-PNV,received,campaign-assets/posters/PNV-1.jpg,eu,Campaign team poster
+poster,PNV,EAJ-PNV,received,poster-PNV-1.jpg,eu,Campaign team poster
 current logo,BNG,Bloque Nacionalista Galego,embedded fallback,BNG,,
-poster,BNG,Bloque Nacionalista Galego,received,campaign-assets/posters/BNG-1.jpg,gl,Campaign team poster
-poster,BNG,Bloque Nacionalista Galego,received,campaign-assets/posters/BNG-2.jpg,gl,Ballot box campaign graphic
-poster,BNG,Bloque Nacionalista Galego,received,campaign-assets/posters/BNG-3.jpg,en,English-language team poster
-poster,BNG,Bloque Nacionalista Galego,received,campaign-assets/posters/BNG-4.jpg,en,English-language candidate poster
+poster,BNG,Bloque Nacionalista Galego,received,poster-BNG-1.jpg,gl,Campaign team poster
+poster,BNG,Bloque Nacionalista Galego,received,poster-BNG-2.jpg,gl,Ballot box campaign graphic
+poster,BNG,Bloque Nacionalista Galego,received,poster-BNG-3.jpg,en,English-language team poster
+poster,BNG,Bloque Nacionalista Galego,received,poster-BNG-4.jpg,en,English-language candidate poster
 current logo,CC,Coalición Canaria,embedded fallback,CC-Ican,,
-poster,CC,Coalición Canaria,received,campaign-assets/posters/CC-1.jpg,es,Coalición Canaria–Canarias Municipalistas poster
-poster,CC,Coalición Canaria,received,campaign-assets/posters/CC-2.jpg,en,English-language coalition poster
+poster,CC,Coalición Canaria,received,poster-CC-1.jpg,es,Coalición Canaria–Canarias Municipalistas poster
+poster,CC,Coalición Canaria,received,poster-CC-2.jpg,en,English-language coalition poster
 current logo,UPN,Unión del Pueblo Navarro,embedded fallback,UPN,,
-poster,UPN,Unión del Pueblo Navarro,received,campaign-assets/posters/UPN-1.jpg,es,Joint UPN–PP campaign poster
-poster,UPN,Unión del Pueblo Navarro,received,campaign-assets/posters/UPN-2.jpg,en,English-language joint UPN–PP poster
+poster,UPN,Unión del Pueblo Navarro,received,poster-UPN-1.jpg,es,Joint UPN–PP campaign poster
+poster,UPN,Unión del Pueblo Navarro,received,poster-UPN-2.jpg,en,English-language joint UPN–PP poster
 current logo,AA,Adelante Andalucía,embedded fallback,A.And,,
-poster,AA,Adelante Andalucía,received,campaign-assets/posters/AA-1.jpg,es,Campaign poster
-poster,AA,Adelante Andalucía,received,campaign-assets/posters/AA-2.jpg,es,Congress-themed campaign graphic
-poster,AA,Adelante Andalucía,received,campaign-assets/posters/AA-3.jpg,en,English-language campaign poster
+poster,AA,Adelante Andalucía,received,poster-AA-1.jpg,es,Campaign poster
+poster,AA,Adelante Andalucía,received,poster-AA-2.jpg,es,Congress-themed campaign graphic
+poster,AA,Adelante Andalucía,received,poster-AA-3.jpg,en,English-language campaign poster
 current logo,TE,Teruel Existe,embedded fallback,TeruelExiste,,
-poster,TE,Teruel Existe,received,campaign-assets/posters/TE-1.jpg,es,Main campaign graphic
+poster,TE,Teruel Existe,received,poster-TE-1.jpg,es,Main campaign graphic
 current logo,Compromis,Compromís – Front Valencià,embedded fallback,FA_VALENCIA,,
-poster,Compromis,Compromís – Front Valencià,received,campaign-assets/posters/Compromis-1.jpg,ca,Campaign graphic
-current logo,D21,Democracia21,received,campaign-assets/logos/D21.png,,
-poster,D21,Democracia21,received,campaign-assets/posters/D21-1.jpg,es,Candidate campaign poster
-current logo,FO,Frente Obrero,received,campaign-assets/logos/FO.png,,
-poster,FO,Frente Obrero,received,campaign-assets/posters/FO-1.jpg,es,Madrid supporter event poster
-poster,FO,Frente Obrero,received,campaign-assets/posters/FO-2.jpg,es,Membership poster
-poster,FO,Frente Obrero,received,campaign-assets/posters/FO-3.jpg,es,Satirical campaign graphic
-poster,FO,Frente Obrero,received,campaign-assets/posters/FO-4.jpg,en,English-language campaign poster
+poster,Compromis,Compromís – Front Valencià,received,poster-Compromis-1.jpg,ca,Campaign graphic
+current logo,D21,Democracia21,received,logo-D21.png,,
+poster,D21,Democracia21,received,poster-D21-1.jpg,es,Candidate campaign poster
+current logo,FO,Frente Obrero,received,logo-FO.png,,
+poster,FO,Frente Obrero,received,poster-FO-1.jpg,es,Madrid supporter event poster
+poster,FO,Frente Obrero,received,poster-FO-2.jpg,es,Membership poster
+poster,FO,Frente Obrero,received,poster-FO-3.jpg,es,Satirical campaign graphic
+poster,FO,Frente Obrero,received,poster-FO-4.jpg,en,English-language campaign poster
 current logo,PACMA,PACMA,embedded fallback,PACMA,,
-poster,PACMA,PACMA,received,campaign-assets/posters/PACMA-1.jpg,es,Main campaign poster
-poster,PACMA,PACMA,received,campaign-assets/posters/PACMA-2.jpg,es,Commitment poster
-current logo,PCTE,Partido Comunista de los Trabajadores de España,received,campaign-assets/logos/PCTE.png,,
-poster,PCTE,Partido Comunista de los Trabajadores de España,received,campaign-assets/posters/PCTE-1.jpg,es,Main campaign poster
-poster,PCTE,Partido Comunista de los Trabajadores de España,received,campaign-assets/posters/PCTE-2.jpg,es,Text campaign graphic
-poster,PCTE,Partido Comunista de los Trabajadores de España,received,campaign-assets/posters/PCTE-3.jpg,en,English-language campaign poster
-current logo,MJ,Por un Mundo Más Justo,received,campaign-assets/logos/MJ.png,,
-poster,MJ,Por un Mundo Más Justo,received,campaign-assets/posters/MJ-1.jpg,en,English-language campaign poster
-current logo,EB,Escaños en Blanco,received,campaign-assets/logos/EB.png,,
-poster,EB,Escaños en Blanco,received,campaign-assets/posters/EB-1.jpg,en,English-language campaign leaflet
-current logo,FEJONS,FE de las JONS,received,campaign-assets/logos/FEJONS.png,,
-poster,FEJONS,FE de las JONS,received,campaign-assets/posters/FEJONS-1.jpg,en,English-language manifesto cover
-current logo,PH,Partido Humanista,received,campaign-assets/logos/PH.png,,
-poster,PH,Partido Humanista,received,campaign-assets/posters/PH-1.jpg,en,English-language campaign banner
-current logo,IE,Iustitia Europa,received,campaign-assets/logos/IE.png,,
-poster,IE,Iustitia Europa,received,campaign-assets/posters/IE-2.jpg,es,Spanish campaign poster
-poster,IE,Iustitia Europa,received,campaign-assets/posters/IE-1.jpg,en,English-language campaign poster
+poster,PACMA,PACMA,received,poster-PACMA-1.jpg,es,Main campaign poster
+poster,PACMA,PACMA,received,poster-PACMA-2.jpg,es,Commitment poster
+current logo,PCTE,Partido Comunista de los Trabajadores de España,received,logo-PCTE.png,,
+poster,PCTE,Partido Comunista de los Trabajadores de España,received,poster-PCTE-1.jpg,es,Main campaign poster
+poster,PCTE,Partido Comunista de los Trabajadores de España,received,poster-PCTE-2.jpg,es,Text campaign graphic
+poster,PCTE,Partido Comunista de los Trabajadores de España,received,poster-PCTE-3.jpg,en,English-language campaign poster
+current logo,MJ,Por un Mundo Más Justo,received,logo-MJ.png,,
+poster,MJ,Por un Mundo Más Justo,received,poster-MJ-1.jpg,en,English-language campaign poster
+current logo,EB,Escaños en Blanco,received,logo-EB.png,,
+poster,EB,Escaños en Blanco,received,poster-EB-1.jpg,en,English-language campaign leaflet
+current logo,FEJONS,FE de las JONS,received,logo-FEJONS.png,,
+poster,FEJONS,FE de las JONS,received,poster-FEJONS-1.jpg,en,English-language manifesto cover
+current logo,PH,Partido Humanista,received,logo-PH.png,,
+poster,PH,Partido Humanista,received,poster-PH-1.jpg,en,English-language campaign banner
+current logo,IE,Iustitia Europa,received,logo-IE.png,,
+poster,IE,Iustitia Europa,received,poster-IE-2.jpg,es,Spanish campaign poster
+poster,IE,Iustitia Europa,received,poster-IE-1.jpg,en,English-language campaign poster
 
-poster,FE de las JONS,FE de las JONS,received,campaign-assets/posters/FEJONS-2.png,es,Poster: No al régimen del 78
-poster,FE de las JONS,FE de las JONS,received,campaign-assets/posters/FEJONS-3.png,es,Poster: No parar hasta conquistar
-poster,FE de las JONS,FE de las JONS,received,campaign-assets/posters/FEJONS-4.png,es,Poster photograph: Remigración
-poster,FE de las JONS,FE de las JONS,received,campaign-assets/posters/FEJONS-5.png,es,Poster: Ni izquierdas ni derechas
-poster,Escaños en Blanco,Escaños en Blanco,received,campaign-assets/posters/EB-2.png,es,Poster: Para dejar escaños vacíos
+poster,FE de las JONS,FE de las JONS,received,poster-FEJONS-2.png,es,Poster: No al régimen del 78
+poster,FE de las JONS,FE de las JONS,received,poster-FEJONS-3.png,es,Poster: No parar hasta conquistar
+poster,FE de las JONS,FE de las JONS,received,poster-FEJONS-4.png,es,Poster photograph: Remigración
+poster,FE de las JONS,FE de las JONS,received,poster-FEJONS-5.png,es,Poster: Ni izquierdas ni derechas
+poster,Escaños en Blanco,Escaños en Blanco,received,poster-EB-2.png,es,Poster: Para dejar escaños vacíos

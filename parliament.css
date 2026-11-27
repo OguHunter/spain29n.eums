@@ -35,3 +35,9 @@
 /* V27: continuous party-colour tiles; square artwork fills its tile. */
 .pd-chip img.v27-full-logo,.pd-badge img.v27-full-logo{padding:0;object-fit:cover;border:0;box-sizing:border-box}
 .pd-chip img,.pd-badge img{box-sizing:border-box}
+
+/* V30: European family badges in the scrollable party selector. */
+.pd-chip .pd-chip-name{line-height:1.2;min-height:15px}
+.pd-chip .pd-chip-groups{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;width:100%;min-height:35px;max-width:100%;overflow:visible;white-space:normal}
+.pd-chip .pd-chip-groups .eu-group{display:inline-flex;align-items:center;justify-content:center;font-size:10px;line-height:1.15;padding:2px 5px;border-radius:4px;max-width:100%;overflow:visible;white-space:nowrap;color:#fff;box-sizing:border-box}
+.pd-chip .pd-chip-groups .eu-group[style*="#d1a62d"]{color:#172c45}

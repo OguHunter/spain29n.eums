@@ -2,296 +2,296 @@ window.CAMPAIGN_ASSETS={
   "historical": {
     "UCD": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-01.png"
+      "suggested": "historical-hist-01.png"
     },
     "PSOE": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-02.png"
+      "suggested": "historical-hist-02.png"
     },
     "PCE": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-03.png"
+      "suggested": "historical-hist-03.png"
     },
     "AP": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-04.png"
+      "suggested": "historical-hist-04.png"
     },
     "PDC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-05.png"
+      "suggested": "historical-hist-05.png"
     },
     "PNV": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-06.png"
+      "suggested": "historical-hist-06.png"
     },
     "PSP-US": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-07.png"
+      "suggested": "historical-hist-07.png"
     },
     "UCDCC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-08.png"
+      "suggested": "historical-hist-08.png"
     },
     "EC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-09.png"
+      "suggested": "historical-hist-09.png"
     },
     "EE": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-10.png"
+      "suggested": "historical-hist-10.png"
     },
     "CAIC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-11.png"
+      "suggested": "historical-hist-11.png"
     },
     "CIC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-12.png"
+      "suggested": "historical-hist-12.png"
     },
     "CD": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-13.png"
+      "suggested": "historical-hist-13.png"
     },
     "CiU": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-14.png"
+      "suggested": "historical-hist-14.png"
     },
     "PA": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-15.png"
+      "suggested": "historical-hist-15.png"
     },
     "HB": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-16.png"
+      "suggested": "historical-hist-16.png"
     },
     "UN": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-17.png"
+      "suggested": "historical-hist-17.png"
     },
     "ERC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-18.png"
+      "suggested": "historical-hist-18.png"
     },
     "UPC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-19.png"
+      "suggested": "historical-hist-19.png"
     },
     "PAR": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-20.png"
+      "suggested": "historical-hist-20.png"
     },
     "UPN": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-21.png"
+      "suggested": "historical-hist-21.png"
     },
     "AP-PDP": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-22.png"
+      "suggested": "historical-hist-22.png"
     },
     "CDS": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-23.png"
+      "suggested": "historical-hist-23.png"
     },
     "CP": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-24.png"
+      "suggested": "historical-hist-24.png"
     },
     "IU": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-25.png"
+      "suggested": "historical-hist-25.png"
     },
     "CG": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-26.png"
+      "suggested": "historical-hist-26.png"
     },
     "AIC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-27.png"
+      "suggested": "historical-hist-27.png"
     },
     "UV": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-28.png"
+      "suggested": "historical-hist-28.png"
     },
     "PP": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-29.png"
+      "suggested": "historical-hist-29.png"
     },
     "EA": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-30.png"
+      "suggested": "historical-hist-30.png"
     },
     "CC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-31.png"
+      "suggested": "historical-hist-31.png"
     },
     "EA-EuE": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-32.png"
+      "suggested": "historical-hist-32.png"
     },
     "BNG": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-33.png"
+      "suggested": "historical-hist-33.png"
     },
     "PSOE-p": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-34.png"
+      "suggested": "historical-hist-34.png"
     },
     "IC-V": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-35.png"
+      "suggested": "historical-hist-35.png"
     },
     "CHA": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-36.png"
+      "suggested": "historical-hist-36.png"
     },
     "Na-Bai": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-37.png"
+      "suggested": "historical-hist-37.png"
     },
     "CC-PNC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-38.png"
+      "suggested": "historical-hist-38.png"
     },
     "UPyD": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-39.png"
+      "suggested": "historical-hist-39.png"
     },
     "IU-LV": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-40.png"
+      "suggested": "historical-hist-40.png"
     },
     "Amaiur": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-41.png"
+      "suggested": "historical-hist-41.png"
     },
     "CC-NC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-42.png"
+      "suggested": "historical-hist-42.png"
     },
     "Compromis-Q": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-43.png"
+      "suggested": "historical-hist-43.png"
     },
     "FAC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-44.png"
+      "suggested": "historical-hist-44.png"
     },
     "Geroa Bai": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-45.png"
+      "suggested": "historical-hist-45.png"
     },
     "Podemos": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-46.png"
+      "suggested": "historical-hist-46.png"
     },
     "Cs": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-47.png"
+      "suggested": "historical-hist-47.png"
     },
     "En Comu Podem": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-48.png"
+      "suggested": "historical-hist-48.png"
     },
     "Compromis-Podemos": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-49.png"
+      "suggested": "historical-hist-49.png"
     },
     "ERC-CatSi": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-50.png"
+      "suggested": "historical-hist-50.png"
     },
     "DL": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-51.png"
+      "suggested": "historical-hist-51.png"
     },
     "En Marea": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-52.png"
+      "suggested": "historical-hist-52.png"
     },
     "IU-UP": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-53.png"
+      "suggested": "historical-hist-53.png"
     },
     "EH Bildu": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-54.png"
+      "suggested": "historical-hist-54.png"
     },
     "Unidos Podemos": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-55.png"
+      "suggested": "historical-hist-55.png"
     },
     "A la Valenciana": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-56.png"
+      "suggested": "historical-hist-56.png"
     },
     "CDC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-57.png"
+      "suggested": "historical-hist-57.png"
     },
     "Unidas Podemos": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-58.png"
+      "suggested": "historical-hist-58.png"
     },
     "Vox": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-59.png"
+      "suggested": "historical-hist-59.png"
     },
     "ERC-Sobiranistes": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-60.png"
+      "suggested": "historical-hist-60.png"
     },
     "JxCat-Junts": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-61.png"
+      "suggested": "historical-hist-61.png"
     },
     "En Comun-UP": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-62.png"
+      "suggested": "historical-hist-62.png"
     },
     "NA+": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-63.png"
+      "suggested": "historical-hist-63.png"
     },
     "Compromis": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-64.png"
+      "suggested": "historical-hist-64.png"
     },
     "PRC": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-65.png"
+      "suggested": "historical-hist-65.png"
     },
     "Mas Pais-Equo": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-66.png"
+      "suggested": "historical-hist-66.png"
     },
     "CUP-PR": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-67.png"
+      "suggested": "historical-hist-67.png"
     },
     "Mes Compromis": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-68.png"
+      "suggested": "historical-hist-68.png"
     },
     "Teruel Existe": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-69.png"
+      "suggested": "historical-hist-69.png"
     },
     "Sumar": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-70.png"
+      "suggested": "historical-hist-70.png"
     },
     "Junts": {
       "file": "",
-      "suggested": "campaign-assets/historical/hist-71.png"
+      "suggested": "historical-hist-71.png"
     }
   },
   "parties": {
     "PP": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/PP.png",
+      "suggestedLogo": "logo-PP.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/PP-1.jpg",
+          "file": "poster-PP-1.jpg",
           "title": "Main campaign poster",
           "slogan": "El cambio necesario",
           "translation": "The change we need",
@@ -300,7 +300,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/UPN-1.jpg",
+          "file": "poster-UPN-1.jpg",
           "title": "Joint UPN–PP campaign poster",
           "slogan": "Por España. Por Navarra. Por fin.",
           "translation": "For Spain. For Navarre. At last.",
@@ -309,7 +309,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/PP-2.jpg",
+          "file": "poster-PP-2.jpg",
           "title": "English-language campaign poster",
           "slogan": "The change we need",
           "translation": "",
@@ -318,7 +318,7 @@ window.CAMPAIGN_ASSETS={
           "language": "en"
         },
         {
-          "file": "campaign-assets/posters/UPN-2.jpg",
+          "file": "poster-UPN-2.jpg",
           "title": "English-language joint UPN–PP poster",
           "slogan": "For Spain. For Navarre. At last",
           "translation": "",
@@ -330,10 +330,10 @@ window.CAMPAIGN_ASSETS={
     },
     "PSOE": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/PSOE.png",
+      "suggestedLogo": "logo-PSOE.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/PSOE-1.jpg",
+          "file": "poster-PSOE-1.jpg",
           "title": "Main campaign poster",
           "slogan": "La fuerza de la gente",
           "translation": "The strength of the people",
@@ -342,7 +342,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/PSOE-2.jpg",
+          "file": "poster-PSOE-2.jpg",
           "title": "PSC · Catalan campaign poster",
           "slogan": "La força de Catalunya",
           "translation": "The strength of Catalonia",
@@ -351,7 +351,7 @@ window.CAMPAIGN_ASSETS={
           "language": "ca"
         },
         {
-          "file": "campaign-assets/posters/PSOE-3.jpg",
+          "file": "poster-PSOE-3.jpg",
           "title": "English-language campaign poster",
           "slogan": "The power of the people",
           "translation": "",
@@ -363,10 +363,10 @@ window.CAMPAIGN_ASSETS={
     },
     "Vox": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/Vox.png",
+      "suggestedLogo": "logo-Vox.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/Vox-1.jpg",
+          "file": "poster-Vox-1.jpg",
           "title": "Main campaign poster",
           "slogan": "Es sentido común",
           "translation": "It’s common sense",
@@ -375,7 +375,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/Vox-2.jpg",
+          "file": "poster-Vox-2.jpg",
           "title": "English-language campaign poster",
           "slogan": "It’s common sense",
           "translation": "",
@@ -387,10 +387,10 @@ window.CAMPAIGN_ASSETS={
     },
     "FA": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/FA.png",
+      "suggestedLogo": "logo-FA.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/FA-1.jpg",
+          "file": "poster-FA-1.jpg",
           "title": "Comuns – Front Ampli · Catalan candidate poster",
           "slogan": "Un vot com una casa",
           "translation": "A vote as big as a house",
@@ -399,7 +399,7 @@ window.CAMPAIGN_ASSETS={
           "language": "ca"
         },
         {
-          "file": "campaign-assets/posters/FA-2.jpg",
+          "file": "poster-FA-2.jpg",
           "title": "Typography campaign poster",
           "slogan": "Un voto como una casa",
           "translation": "A vote as big as a house",
@@ -408,7 +408,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/FA-3.jpg",
+          "file": "poster-FA-3.jpg",
           "title": "Comuns – Front Ampli · English-language version",
           "slogan": "A vote as big as a house",
           "translation": "",
@@ -417,7 +417,7 @@ window.CAMPAIGN_ASSETS={
           "language": "en"
         },
         {
-          "file": "campaign-assets/posters/FA-4.jpg",
+          "file": "poster-FA-4.jpg",
           "title": "Frente Amplio · English-language version",
           "slogan": "A vote as big as a house",
           "translation": "",
@@ -429,10 +429,10 @@ window.CAMPAIGN_ASSETS={
     },
     "Podemos": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/Podemos.png",
+      "suggestedLogo": "logo-Podemos.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/Podemos-1.jpg",
+          "file": "poster-Podemos-1.jpg",
           "title": "Main campaign poster",
           "slogan": "Paz, casa y trabajo",
           "translation": "Peace, housing and work",
@@ -441,7 +441,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/Podemos-2.jpg",
+          "file": "poster-Podemos-2.jpg",
           "title": "English-language campaign poster",
           "slogan": "Peace, housing and work",
           "translation": "",
@@ -453,10 +453,10 @@ window.CAMPAIGN_ASSETS={
     },
     "SALF": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/SALF.png",
+      "suggestedLogo": "logo-SALF.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/SALF-1.jpg",
+          "file": "poster-SALF-1.jpg",
           "title": "Campaign fundraising artwork",
           "slogan": "La ilusión de un país",
           "translation": "The hope of a country",
@@ -465,7 +465,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/SALF-2.jpg",
+          "file": "poster-SALF-2.jpg",
           "title": "Portrait poster with QR code",
           "slogan": "Alvise. La ilusión de un país",
           "translation": "Alvise. A country’s hope",
@@ -474,7 +474,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/SALF-3.jpg",
+          "file": "poster-SALF-3.jpg",
           "title": "English-language fundraising poster",
           "slogan": "Alvise. A country’s hope",
           "translation": "",
@@ -486,10 +486,10 @@ window.CAMPAIGN_ASSETS={
     },
     "ERC": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/ERC.png",
+      "suggestedLogo": "logo-ERC.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/ERC-1.jpg",
+          "file": "poster-ERC-1.jpg",
           "title": "Main campaign poster",
           "slogan": "Pel país. Per la gent. Pel futur. Defensa’t",
           "translation": "For the country. For the people. For the future. Defend yourself.",
@@ -501,10 +501,10 @@ window.CAMPAIGN_ASSETS={
     },
     "Junts": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/Junts.png",
+      "suggestedLogo": "logo-Junts.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/Junts-1.jpg",
+          "file": "poster-Junts-1.jpg",
           "title": "Main campaign poster",
           "slogan": "Catalunya al centre",
           "translation": "Catalonia at the centre",
@@ -513,7 +513,7 @@ window.CAMPAIGN_ASSETS={
           "language": "ca"
         },
         {
-          "file": "campaign-assets/posters/Junts-2.jpg",
+          "file": "poster-Junts-2.jpg",
           "title": "English-language candidate poster",
           "slogan": "Catalonia at the centre",
           "translation": "",
@@ -525,10 +525,10 @@ window.CAMPAIGN_ASSETS={
     },
     "Bildu": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/Bildu.png",
+      "suggestedLogo": "logo-Bildu.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/Bildu-1.jpg",
+          "file": "poster-Bildu-1.jpg",
           "title": "Candidate campaign poster",
           "slogan": "Garantía de derechos · Posible egin",
           "translation": "Guarantee of rights · Make it possible",
@@ -537,7 +537,7 @@ window.CAMPAIGN_ASSETS={
           "language": "eu"
         },
         {
-          "file": "campaign-assets/posters/Bildu-2.jpg",
+          "file": "poster-Bildu-2.jpg",
           "title": "English-language candidate poster",
           "slogan": "Make it possible",
           "translation": "",
@@ -549,10 +549,10 @@ window.CAMPAIGN_ASSETS={
     },
     "PNV": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/PNV.png",
+      "suggestedLogo": "logo-PNV.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/PNV-1.jpg",
+          "file": "poster-PNV-1.jpg",
           "title": "Campaign team poster",
           "slogan": "Defendemos Euskadi · Zaindu",
           "translation": "We defend the Basque Country · Take care",
@@ -565,10 +565,10 @@ window.CAMPAIGN_ASSETS={
     },
     "BNG": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/BNG.png",
+      "suggestedLogo": "logo-BNG.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/BNG-1.jpg",
+          "file": "poster-BNG-1.jpg",
           "title": "Campaign team poster",
           "slogan": "Galiza. Dereitos. Vida digna. Agora con máis forza!",
           "translation": "Galicia. Rights. A dignified life. Now with greater strength!",
@@ -577,7 +577,7 @@ window.CAMPAIGN_ASSETS={
           "language": "gl"
         },
         {
-          "file": "campaign-assets/posters/BNG-2.jpg",
+          "file": "poster-BNG-2.jpg",
           "title": "Ballot box campaign graphic",
           "slogan": "Dino as enquisas: o BNG pode obter resultado histórico · Vota!",
           "translation": "Polls say BNG can achieve a historic result · Vote!",
@@ -586,7 +586,7 @@ window.CAMPAIGN_ASSETS={
           "language": "gl"
         },
         {
-          "file": "campaign-assets/posters/BNG-3.jpg",
+          "file": "poster-BNG-3.jpg",
           "title": "English-language team poster",
           "slogan": "Galicia. Rights. A dignified life. Now stronger than ever!",
           "translation": "",
@@ -595,7 +595,7 @@ window.CAMPAIGN_ASSETS={
           "language": "en"
         },
         {
-          "file": "campaign-assets/posters/BNG-4.jpg",
+          "file": "poster-BNG-4.jpg",
           "title": "English-language candidate poster",
           "slogan": "Galicia. Rights. A dignified life. Now stronger than ever!",
           "translation": "",
@@ -607,10 +607,10 @@ window.CAMPAIGN_ASSETS={
     },
     "CC": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/CC.png",
+      "suggestedLogo": "logo-CC.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/CC-1.jpg",
+          "file": "poster-CC-1.jpg",
           "title": "Coalición Canaria–Canarias Municipalistas poster",
           "slogan": "Defiende Canarias",
           "translation": "Defend the Canary Islands",
@@ -619,7 +619,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/CC-2.jpg",
+          "file": "poster-CC-2.jpg",
           "title": "English-language coalition poster",
           "slogan": "Defend the Canary Islands",
           "translation": "",
@@ -631,10 +631,10 @@ window.CAMPAIGN_ASSETS={
     },
     "UPN": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/UPN.png",
+      "suggestedLogo": "logo-UPN.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/UPN-1.jpg",
+          "file": "poster-UPN-1.jpg",
           "title": "Joint UPN–PP campaign poster",
           "slogan": "Por España. Por Navarra. Por fin.",
           "translation": "For Spain. For Navarre. At last.",
@@ -643,7 +643,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/UPN-2.jpg",
+          "file": "poster-UPN-2.jpg",
           "title": "English-language joint UPN–PP poster",
           "slogan": "For Spain. For Navarre. At last",
           "translation": "",
@@ -655,10 +655,10 @@ window.CAMPAIGN_ASSETS={
     },
     "AA": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/AA.png",
+      "suggestedLogo": "logo-AA.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/AA-1.jpg",
+          "file": "poster-AA-1.jpg",
           "title": "Campaign poster",
           "slogan": "Coraje y esperanza",
           "translation": "Courage and hope",
@@ -667,7 +667,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/AA-2.jpg",
+          "file": "poster-AA-2.jpg",
           "title": "Congress-themed campaign graphic",
           "slogan": "Adelante Andalucía estará en el Congreso",
           "translation": "Adelante Andalucía will be in Congress",
@@ -676,7 +676,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/AA-3.jpg",
+          "file": "poster-AA-3.jpg",
           "title": "English-language campaign poster",
           "slogan": "Courage and hope",
           "translation": "",
@@ -688,10 +688,10 @@ window.CAMPAIGN_ASSETS={
     },
     "Compromis": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/Compromis.png",
+      "suggestedLogo": "logo-Compromis.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/Compromis-1.jpg",
+          "file": "poster-Compromis-1.jpg",
           "title": "Campaign graphic",
           "slogan": "El vot a Compromís Front Valencià és el vot que no et fallarà",
           "translation": "A vote for Compromís Front Valencià is a vote that won’t let you down",
@@ -702,11 +702,11 @@ window.CAMPAIGN_ASSETS={
       ]
     },
     "D21": {
-      "logo": "campaign-assets/logos/D21.png",
-      "suggestedLogo": "campaign-assets/logos/D21.png",
+      "logo": "logo-D21.png",
+      "suggestedLogo": "logo-D21.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/D21-1.jpg",
+          "file": "poster-D21-1.jpg",
           "title": "Candidate campaign poster",
           "slogan": "Vota Miriam González",
           "translation": "Vote for Miriam González",
@@ -718,11 +718,11 @@ window.CAMPAIGN_ASSETS={
       "color": "#feff37"
     },
     "FO": {
-      "logo": "campaign-assets/logos/FO.png",
-      "suggestedLogo": "campaign-assets/logos/FO.png",
+      "logo": "logo-FO.png",
+      "suggestedLogo": "logo-FO.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/FO-1.jpg",
+          "file": "poster-FO-1.jpg",
           "title": "Madrid supporter event poster",
           "slogan": "Encuentro con simpatizantes · Madrid",
           "translation": "Meeting with supporters · Madrid",
@@ -731,7 +731,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/FO-2.jpg",
+          "file": "poster-FO-2.jpg",
           "title": "Membership poster",
           "slogan": "Patria, orden y lucha obrera",
           "translation": "Homeland, order and workers’ struggle",
@@ -740,7 +740,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/FO-3.jpg",
+          "file": "poster-FO-3.jpg",
           "title": "Satirical campaign graphic",
           "slogan": "Que te vote Mohamed VI",
           "translation": "Let Mohammed VI vote for you.",
@@ -749,7 +749,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/FO-4.jpg",
+          "file": "poster-FO-4.jpg",
           "title": "English-language campaign poster",
           "slogan": "Let’s defend Spain",
           "translation": "",
@@ -762,10 +762,10 @@ window.CAMPAIGN_ASSETS={
     },
     "PACMA": {
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/PACMA.png",
+      "suggestedLogo": "logo-PACMA.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/PACMA-1.jpg",
+          "file": "poster-PACMA-1.jpg",
           "title": "Main campaign poster",
           "slogan": "Vota por lo que crees",
           "translation": "Vote for what you believe in",
@@ -774,7 +774,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/PACMA-2.jpg",
+          "file": "poster-PACMA-2.jpg",
           "title": "Commitment poster",
           "slogan": "Vota por lo que crees · Compromiso electoral",
           "translation": "Vote for what you believe in · Electoral commitment",
@@ -786,11 +786,11 @@ window.CAMPAIGN_ASSETS={
       "color": "#0bec52"
     },
     "PCTE": {
-      "logo": "campaign-assets/logos/PCTE.png",
-      "suggestedLogo": "campaign-assets/logos/PCTE.png",
+      "logo": "logo-PCTE.png",
+      "suggestedLogo": "logo-PCTE.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/PCTE-1.jpg",
+          "file": "poster-PCTE-1.jpg",
           "title": "Main campaign poster",
           "slogan": "Construyamos la oposición obrera",
           "translation": "Let’s build the workers’ opposition",
@@ -799,7 +799,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/PCTE-2.jpg",
+          "file": "poster-PCTE-2.jpg",
           "title": "Text campaign graphic",
           "slogan": "Construyamos la oposición obrera",
           "translation": "Let’s build the workers’ opposition",
@@ -808,7 +808,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/PCTE-3.jpg",
+          "file": "poster-PCTE-3.jpg",
           "title": "English-language campaign poster",
           "slogan": "Let’s build the workers’ opposition",
           "translation": "",
@@ -820,11 +820,11 @@ window.CAMPAIGN_ASSETS={
       "color": "#d30105"
     },
     "MJ": {
-      "logo": "campaign-assets/logos/MJ.png",
-      "suggestedLogo": "campaign-assets/logos/MJ.png",
+      "logo": "logo-MJ.png",
+      "suggestedLogo": "logo-MJ.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/MJ-1.jpg",
+          "file": "poster-MJ-1.jpg",
           "title": "English-language campaign poster",
           "slogan": "If it isn’t fair, change it",
           "translation": "",
@@ -836,11 +836,11 @@ window.CAMPAIGN_ASSETS={
       "color": "#f7c394"
     },
     "EB": {
-      "logo": "campaign-assets/logos/EB.png",
-      "suggestedLogo": "campaign-assets/logos/EB.png",
+      "logo": "logo-EB.png",
+      "suggestedLogo": "logo-EB.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/EB-1.jpg",
+          "file": "poster-EB-1.jpg",
           "title": "English-language campaign leaflet",
           "slogan": "To leave seats empty",
           "translation": "",
@@ -849,7 +849,7 @@ window.CAMPAIGN_ASSETS={
           "language": "en"
         },
         {
-          "file": "campaign-assets/posters/EB-2.png",
+          "file": "poster-EB-2.png",
           "title": "Poster: Para dejar escaños vacíos",
           "slogan": "Para dejar escaños vacíos",
           "translation": "",
@@ -861,11 +861,11 @@ window.CAMPAIGN_ASSETS={
       "color": "#000000"
     },
     "FEJONS": {
-      "logo": "campaign-assets/logos/FEJONS.png",
-      "suggestedLogo": "campaign-assets/logos/FEJONS.png",
+      "logo": "logo-FEJONS.png",
+      "suggestedLogo": "logo-FEJONS.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/FEJONS-1.jpg",
+          "file": "poster-FEJONS-1.jpg",
           "title": "English-language manifesto cover",
           "slogan": "Remigration; social housing for nationals",
           "translation": "",
@@ -874,7 +874,7 @@ window.CAMPAIGN_ASSETS={
           "language": "en"
         },
         {
-          "file": "campaign-assets/posters/FEJONS-2.png",
+          "file": "poster-FEJONS-2.png",
           "title": "Poster: No al régimen del 78",
           "slogan": "No al régimen del 78",
           "translation": "",
@@ -883,7 +883,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/FEJONS-3.png",
+          "file": "poster-FEJONS-3.png",
           "title": "Poster: No parar hasta conquistar",
           "slogan": "No parar hasta conquistar",
           "translation": "",
@@ -892,7 +892,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/FEJONS-4.png",
+          "file": "poster-FEJONS-4.png",
           "title": "Poster photograph: Remigración",
           "slogan": "Remigración",
           "translation": "",
@@ -901,7 +901,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/FEJONS-5.png",
+          "file": "poster-FEJONS-5.png",
           "title": "Poster: Ni izquierdas ni derechas",
           "slogan": "Ni izquierdas ni derechas",
           "translation": "",
@@ -913,11 +913,11 @@ window.CAMPAIGN_ASSETS={
       "color": "#801f1e"
     },
     "PH": {
-      "logo": "campaign-assets/logos/PH.png",
-      "suggestedLogo": "campaign-assets/logos/PH.png",
+      "logo": "logo-PH.png",
+      "suggestedLogo": "logo-PH.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/PH-1.jpg",
+          "file": "poster-PH-1.jpg",
           "title": "English-language campaign banner",
           "slogan": "Nonviolent revolution",
           "translation": "",
@@ -929,11 +929,11 @@ window.CAMPAIGN_ASSETS={
       "color": "#ff6600"
     },
     "IE": {
-      "logo": "campaign-assets/logos/IE.png",
-      "suggestedLogo": "campaign-assets/logos/IE.png",
+      "logo": "logo-IE.png",
+      "suggestedLogo": "logo-IE.png",
       "posters": [
         {
-          "file": "campaign-assets/posters/IE-2.jpg",
+          "file": "poster-IE-2.jpg",
           "title": "Spanish campaign poster",
           "slogan": "Vota sin miedo",
           "translation": "Vote without fear",
@@ -942,7 +942,7 @@ window.CAMPAIGN_ASSETS={
           "language": "es"
         },
         {
-          "file": "campaign-assets/posters/IE-1.jpg",
+          "file": "poster-IE-1.jpg",
           "title": "English-language campaign poster",
           "slogan": "Vote without fear",
           "translation": "",
@@ -958,11 +958,11 @@ window.CAMPAIGN_ASSETS={
       "category": "Regional and local lists",
       "color": "#256c49",
       "logo": "",
-      "suggestedLogo": "campaign-assets/logos/teruel-existe.png",
+      "suggestedLogo": "logo-teruel-existe.png",
       "notes": "User-supplied campaign assets; one duplicate upload omitted",
       "posters": [
         {
-          "file": "campaign-assets/posters/TE-1.jpg",
+          "file": "poster-TE-1.jpg",
           "title": "Main campaign graphic",
           "slogan": "Teruel existe. Faltaría más.",
           "translation": "Teruel exists. Of course it does.",
