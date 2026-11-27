@@ -190,3 +190,6 @@ The trend view now offers seven series with at least seven dated observations an
 
 ## V36 — FA alliance trend
 40dB November trend now combines the separately reported main FA and territorial coalition categories (Front Valencià, Ara Més, UPC; CHA already included in main FA). Original components retained in faComponents with source links. Added the 23 Nov final cumulative publication (overlaps daily tracking). Corrected adjacent 40dB Podemos 14 Nov and Podemos/SALF 20 Nov against the day 3 and day 9 original report tables. Other pollster series and coalition builder unchanged: no additions without a verified separate component. PDF visual screenshots unavailable; published report text tables used.
+
+### V36 — final livestream polish (same version)
+Trend charts now use shape-preserving cubic display curves through the same observations (no invented poll estimates or overshoot between adjacent points). Dotted definition-change links remain straight. Hover/focus shows only the date or month of the nearest plotted observation; the Data and sources disclosure is removed from the chart interface. Source URLs, date precision, FA components and original values remain in poll-trends-data.js and the README.
