@@ -196,3 +196,6 @@ Trend charts now use shape-preserving cubic display curves through the same obse
 
 ### V36 — ElectoPanel expanded history
 Added 39 national observations (4 Jan–20 Sep) to the seven existing ElectoPanel observations. The chart now uses the same Jan–Nov axis as the other pollsters. New rows use publication dates and publicly archived vote estimates (Wikipedia compilation, with original Electomanía article reference numbers retained in each row; some originals are patron-only). Existing seven observations retain their previous dates and figures (date convention may differ). Pre-election Sumar values are as reported; no assumption that separate parties are comparable or additive. No other series or features changed.
+
+### V36 — ElectoPanel November tracking completion
+Inserted 15 previously missing observations (1–22 Nov) and confirmed/replaced the five displayed figures for 23 Nov using the user-supplied transcription. ElectoPanel now has 61 unique dated observations. The November data were not independently verified against original articles. FA values are used exactly as provided, without extra alliance additions. SALF is not imputed for new dates; the existing 23 Nov value remains. All other observations and series are unchanged.
