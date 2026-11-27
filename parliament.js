@@ -64,6 +64,14 @@ window.V20=(()=>{
   const cap=document.querySelector('#pd-cap');cap.innerHTML=caption(sl[cur],p);if(!rmo())cap.animate([{opacity:0,transform:`translateY(${step>0?8:-8}px)`},{opacity:1,transform:'none'}],{duration:300});document.querySelector('#pd-count').textContent=`${cur+1} / ${n}`;const z=document.querySelector('.pd-zoom');if(z)z.hidden=!sl[cur].file}
  function zoomPoster(){const p=D.parties.find(x=>x.id===deckId),s=slidesOf(p)[curOf(p)];if(!s||!s.file)return;const dlg=document.createElement('dialog');dlg.className='v20-poster-dialog';dlg.innerHTML=`<button aria-label="Close poster">Close ×</button><img src="${esc(s.file)}" alt="${esc(s.title||p.id)}">`;dlg.querySelector('button').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});dlg.addEventListener('close',()=>dlg.remove());document.body.append(dlg);dlg.showModal()}
  function refreshRail(){const list=deckList(),r=document.querySelector('#pd-rail');if(!r)return;if(!list.some(p=>p.id===deckId)&&list.length){deckId=list[0].id;document.querySelector('#pd-stage').innerHTML=stageHTML(list[0],list);enterDeck(1)}r.innerHTML=railHTML(list);document.querySelector('#pd-total').textContent=list.length+' parties';placeInd(false);if(!list.length)document.querySelector('#pd-stage').innerHTML='<p class="pd-empty">No matching parties.</p>'}
+ // V32: mouse/pen drag-to-scroll. Touch keeps native momentum scrolling.
+ let railDrag=null,railSuppress=0;
+ document.addEventListener('pointerdown',e=>{const rail=e.target.closest('#pd-rail');if(!rail||e.pointerType==='touch'||e.button!==0)return;railDrag={rail,id:e.pointerId,x:e.clientX,left:rail.scrollLeft,moved:false};railSuppress=0;});
+ document.addEventListener('dragstart',e=>{if(e.target.closest('#pd-rail'))e.preventDefault()});
+ document.addEventListener('pointermove',e=>{const d=railDrag;if(!d||d.id!==e.pointerId)return;if(!d.moved&&Math.abs(e.clientX-d.x)<5)return;if(!d.moved){d.moved=true;d.rail.classList.add('dragging');d.rail.setPointerCapture(e.pointerId)}d.rail.scrollLeft=d.left+d.x-e.clientX;e.preventDefault()},{passive:false});
+ function endRailDrag(e){const d=railDrag;if(!d||d.id!==e.pointerId)return;railDrag=null;if(d.moved){railSuppress=Date.now()+350;d.rail.classList.remove('dragging');if(d.rail.hasPointerCapture(e.pointerId))d.rail.releasePointerCapture(e.pointerId)}}
+ document.addEventListener('pointerup',endRailDrag);document.addEventListener('pointercancel',endRailDrag);
+ document.addEventListener('click',e=>{if(e.target.closest('#pd-rail')&&Date.now()<railSuppress){e.preventDefault();e.stopImmediatePropagation()}},true);
  let sx=null;
  document.addEventListener('pointerdown',e=>{sx=e.target.closest('.pd-deck')?e.clientX:null});
  document.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){flip(dx<0?1:-1);deckBusy=Date.now()}});

@@ -41,3 +41,6 @@
 .pd-chip .pd-chip-groups{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;width:100%;min-height:35px;max-width:100%;overflow:visible;white-space:normal}
 .pd-chip .pd-chip-groups .eu-group{display:inline-flex;align-items:center;justify-content:center;font-size:10px;line-height:1.15;padding:2px 5px;border-radius:4px;max-width:100%;overflow:visible;white-space:nowrap;color:#fff;box-sizing:border-box}
 .pd-chip .pd-chip-groups .eu-group[style*="#d1a62d"]{color:#172c45}
+
+/* V32: free dragging instead of scroll snapping. */
+.pd-rail{cursor:grab;scroll-snap-type:none;scroll-behavior:auto;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y}.pd-rail .pd-chip{cursor:grab}.pd-rail.dragging,.pd-rail.dragging .pd-chip{cursor:grabbing}.pd-rail img{-webkit-user-drag:none;user-select:none}.pd-chip .pd-chip-groups .eu-group{font-size:9.5px}
