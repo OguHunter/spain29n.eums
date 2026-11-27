@@ -167,3 +167,19 @@ All deployment files belong in the repository root. No subdirectories or build s
 - 2011 PP 186 includes UPN; Foro Asturias was a separate list. 2016 PP 137 includes 2 UPN and 1 Foro Asturias MP. 2018 PSOE 85 includes NC; UP 71 includes Compromís 4. 2019 N Más País/Compromís grouped as 3 external yes votes.
 - The 176-seat dashed reference line stays fixed, including 1986 and 1989 as requested; actual thresholds 173 and 167 remain available in vote-total tooltips. No additional on-chart methodology text. Abstentions remain striped and excluded from affirmative totals.
 - All other sections and files retained from V30; this is a targeted audit of the government/investiture chart, not a new audit of polling or the separate historical elections dataset.
+
+## V32
+- Updated European political-family labels as requested; * denotes indicative/hypothetical affiliation rather than confirmed European Parliament membership. ECA and APF are European political alliances, not EP groups. M+J runs independently in 29N (https://www.porunmundomasjusto.es/).
+- Party rail now supports desktop pointer dragging and retains native touch scrolling.
+- Coalition editing creates a separate custom scenario per source, retained during the browser session. Published poll data remain unchanged. Other opens a party catalogue selector; new parties start at zero and removal transfers figures to Other. Custom allocations are manual assumptions; no automatic electoral simulation.
+- The Other selector includes all 25 campaign-catalogue parties and allows entering another party by name. Additional names are user-provided, not verified candidatures.
+
+
+## V33
+Coalition charts place Other and Unassigned immediately before PP rather than placing any residual at the right edge. Display order only: neither polling data nor bloc classification changes.
+
+## V34 — Senate update and polling trends
+- Senate explainer (slides and map): 209 directly elected senators; 6 in the Balearic Islands (Ibiza and Formentera each elect one). 58 indirectly elected seats is the XV legislature reference, so 267 is explicitly conditional, not a confirmed XVI legislature total. Sources: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742 and https://boe.es/buscar/doc.php?id=BOE-A-2026-14329 ; https://www.senado.es/web/conocersenado/temasclave/composicionsenadoelecciones/index.html
+- Polling > Polling trends: defaults to 40dB (El País/SER). 125 observations across 31 options (29 with data). Includes historical archive observations, published El País average snapshots, and previously supplied dashboard snapshots (not newly audited). Default 40dB time series uses published monthly barometers plus selected tracking waves; April and May plotted at the midpoint of the month, labelled accordingly. The final cumulative poll is separately selectable. Source URLs are attached to observations, when available. No fabricated daily model, confidence interval or bias correction. Lines break on missing observations or changes in candidacy grouping for Sumar/FA and Podemos. Some pollsters only have one observation. The unverified post-blackout GESOP scenario and YouGov (no individual vote estimates in the available dashboard records) have explicit no-data states. The original coalition dataset is unchanged.
+- The 5 October decree is marked on every chart. Full-year or Sep–Nov view, close-up or zero-based scales, optional SALF, keyboard-accessible point tooltips, data table and presentation mode.
+- No new voter profiles or live results page. All files remain at the root. Chromium tests used inlined local HTML/scripts/styles due direct file navigation restrictions; all 31 selectors, view controls, presentation, existing main routes, and Senate slide/map content passed. Actual hosted site not tested.
