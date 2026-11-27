@@ -15,11 +15,11 @@ function trendCurve(points){
 }
 function pollTrendsPage(){
  const source=pollTrendState.source, rows=(window.POLL_TRENDS[source]||[]).filter(r=>r.date<='2026-11-23').slice().sort((a,b)=>a.date.localeCompare(b.date));
- const keys=['PP','PSOE','Vox','FA','Podemos'], call='2026-10-05', start=source==='ElectoPanel'?'2026-09-01':'2026-01-01', end='2026-11-23';
+ const keys=['PP','PSOE','Vox','FA','Podemos'], call='2026-10-05', start='2026-01-01', end='2026-11-23';
  const W=1500,H=390, top=108,bottom=328,panelW=296;
  const t=d=>Date.parse(d+'T00:00:00Z'), X=(d,l,r)=>l+(t(d)-t(start))/(t(end)-t(start))*(r-l);
  const dateLabel=d=>new Date(t(d)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
- const ticks=source==='ElectoPanel'?[['2026-09-01','Sep'],['2026-10-01','Oct'],['2026-11-01','Nov']]:[['2026-01-01','Jan'],['2026-04-01','Apr'],['2026-07-01','Jul']];
+ const ticks=[['2026-01-01','Jan'],['2026-04-01','Apr'],['2026-07-01','Jul']];
  const vals=k=>rows.map(r=>r.values[k]).filter(Number.isFinite);
  const span=Math.max(8,Math.ceil((Math.max(...keys.map(k=>Math.max(...vals(k))-Math.min(...vals(k))))+1)/4)*4);
  let body='';
@@ -48,7 +48,7 @@ function pollTrendsPage(){
    body+=`<g class="trend-point" tabindex="0" data-tip="${E(description)}" aria-label="${E(description)}"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="transparent"/><line class="trend-hover-line" x1="${x}" x2="${x}" y1="${top}" y2="${bottom}" stroke="#c3d8eb" stroke-opacity=".32" stroke-dasharray="3 4"/><circle class="trend-marker" cx="${x}" cy="${y}" r="${row===latest?5.3:2.7}" fill="${c}" stroke="#103e67" stroke-width="1.3"/></g>`;
   });
  });
- const dateRange=source==='ElectoPanel'?'September–November 2026':'January–November 2026';
+ const dateRange='January–November 2026';
  app.innerHTML=hero('SPAIN · POLLING ANALYSIS','How have the polls moved?','','2026 · VOTE ESTIMATES')+pollNavigation('trends')+`<div class="card trend-card trend-compact"><div class="charthead trend-heading"><div><h2>Polling trends</h2><div class="trend-range">${dateRange} · Latest: ${dateLabel(rows.at(-1).date)} · ${span}-point axes · curves connect observations</div></div><div class="trend-controls"><label class="trend-source-label"><span>Pollster</span><select id="trend-source">${trendSources.map(n=>`<option value="${E(n)}" ${n===source?'selected':''}>${E(trendNames[n])}</option>`).join('')}</select></label>${exportButton('poll-trend-chart')}</div></div><div class="legend trend-key"><span><i class="trend-dash"></i> Snap election called · 5 October</span><span><i class="trend-definition"></i> Candidacy definition changes</span></div><div class="trend-viewport">${svg('poll-trend-chart',W,H,body)}</div></div>`;
 }
 document.addEventListener('change',e=>{if(e.target.id!=='trend-source'||!trendSources.includes(e.target.value))return;pollTrendState.source=e.target.value;pollTrendsPage();const tip=document.querySelector('#tooltip');if(tip)tip.hidden=true;document.querySelector('#trend-source')?.focus({preventScroll:true});});

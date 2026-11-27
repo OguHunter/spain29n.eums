@@ -193,3 +193,6 @@ The trend view now offers seven series with at least seven dated observations an
 
 ### V36 — final livestream polish (same version)
 Trend charts now use shape-preserving cubic display curves through the same observations (no invented poll estimates or overshoot between adjacent points). Dotted definition-change links remain straight. Hover/focus shows only the date or month of the nearest plotted observation; the Data and sources disclosure is removed from the chart interface. Source URLs, date precision, FA components and original values remain in poll-trends-data.js and the README.
+
+### V36 — ElectoPanel expanded history
+Added 39 national observations (4 Jan–20 Sep) to the seven existing ElectoPanel observations. The chart now uses the same Jan–Nov axis as the other pollsters. New rows use publication dates and publicly archived vote estimates (Wikipedia compilation, with original Electomanía article reference numbers retained in each row; some originals are patron-only). Existing seven observations retain their previous dates and figures (date convention may differ). Pre-election Sumar values are as reported; no assumption that separate parties are comparable or additive. No other series or features changed.
