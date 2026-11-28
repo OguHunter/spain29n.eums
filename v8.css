@@ -1,4 +1,4 @@
-/* V8 broadcast layer: loaded after style.css */
+
 :root{--navy:#003366;--gold:#EAB00F;--lblue:#69B2CA;--ease:cubic-bezier(.22,.8,.2,1)}
 html{scroll-behavior:smooth}body,button,select,input{font-family:Poppins,Arial,sans-serif}
 #app{max-width:1840px;margin-inline:auto}
@@ -20,7 +20,7 @@ button:not(:disabled):hover{transform:translateY(-1px)}button:not(:disabled):act
 .gender-reveal{transition:grid-template-rows .4s var(--ease),opacity .3s}
 #tooltip{font:500 14px/1.45 Poppins,Arial,sans-serif;background:#00264d;color:#fff;border:1px solid var(--gold);border-radius:10px;padding:9px 13px;box-shadow:0 10px 26px rgba(0,0,0,.45);white-space:pre-line;max-width:320px;z-index:99}
 .legend .item,.legend button{font-size:14px}.metric strong{font-variant-numeric:tabular-nums}
-/* presentation mode: chrome hidden, charts get the screen */
+
 body.pm .top,body.pm footer,body.pm .hero{display:none}body.pm #app{max-width:none;padding-top:10px}
 #pm-btn{margin-left:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:9px;padding:7px 12px;font-weight:600;cursor:pointer}
 #pm-exit{display:none;position:fixed;right:14px;bottom:14px;z-index:60;background:var(--gold);color:#00264d;border:0;border-radius:999px;padding:9px 16px;font-weight:700;opacity:.55}
@@ -32,18 +32,18 @@ body.pm .top,body.pm footer,body.pm .hero{display:none}body.pm #app{max-width:no
  .svgwrap #hemicycle,.svgwrap #turnout-balance{min-width:0}body{overflow-x:hidden}#pm-btn{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-/* V8.1: bigger turnout-vs-balance chart, investiture hover */
+
 .history-card:has(#turnout-balance) #history-chart .chart{max-height:max(400px,calc(100vh - 395px))!important;width:auto;max-width:100%}
 @media(max-width:600px){.history-card:has(#turnout-balance) #history-chart .chart{max-height:none!important;width:100%}}
 #government-history:has(.hoverable:hover) .hoverable:not(:hover){opacity:.42}
 #government-history .hoverable{transition:opacity .18s,filter .18s}#government-history .hoverable:hover{filter:brightness(1.25) drop-shadow(0 0 3px rgba(234,176,15,.9))}
 #tooltip b{color:var(--gold)}
 
-/* investiture legend/note keep their space permanently; they only fade in when needed */
+
 .gov-legend:not(.on),.gov-note:not(.on){visibility:hidden;opacity:0;pointer-events:none}
 #government-history[data-wait] g[clip-path]{visibility:hidden}
 
-/* year filter for turnout vs balance */
+
 .year-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 10px;padding:9px 12px;background:rgba(255,255,255,.045);border:1px solid rgba(105,178,202,.28);border-radius:12px}
 .yf-head{display:flex;align-items:center;gap:10px}.yf-head b{font-size:14px;letter-spacing:.02em}
 .yf-count{background:var(--gold);color:#00264d;font-weight:700;font-size:12px;border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}

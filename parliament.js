@@ -1,4 +1,4 @@
-/* V20: historical seat explorer and campaign galleries. Static, no external dependencies. */
+
 window.V20=(()=>{
  const D=window.PARLIAMENT_DATA,A=window.CAMPAIGN_ASSETS,M=D.meta;
  const years=[...new Set(D.rows.map(r=>r.year))], byYear=Object.fromEntries(years.map(y=>[y,D.rows.filter(r=>r.year===y)]));
@@ -11,7 +11,7 @@ window.V20=(()=>{
  const fullLogo=new Set(["D21","PCTE","MJ","EB","FEJONS","IE"]);
  const logoHTML=(url,name,cl='')=>url?`<img class="v20-logo ${cl}${fullLogo.has(name)?' v27-full-logo':''}" style="background:${esc(A.parties[name]?.color||M[name]?.color||({FA:"#ed582d",SALF:"#9b7561",Bildu:"#1ebf95",AA:"#28b790",Compromis:"#f5b650",PACMA:"#287c5c"})[name]||"#163f67")}" src="${esc(url)}" alt="${esc(name)} logo">`:`<span class="v20-logo v20-logo-text ${cl}" aria-label="${esc(name)} — logo pending">${esc(name)}</span>`;
  const label=k=>filters.find(f=>f[0]===k)?.[1]||({'regional-left':'Regional left','regional-right':'Regional right','regional-centre':'Regional centre','regional-mixed':'Regional / mixed','mixed':'Mixed / other'})[k]||k;
- // Only FA needs to distinguish the 2015 standalone Podemos ballot from its allied confluences.
+
  function visibleRows(y){const rows=byYear[y];if(y!=='2015'||selected!=='Frente Amplio')return rows;return rows.flatMap(r=>{if(r.id!=='Podemos')return [r];return [true,false].map(allied=>{let parts=r.components.filter(x=>(x.id!=='Podemos')===allied);return {...r,id:allied?'Podemos-confluences':'Podemos-alone',seats:parts.reduce((n,x)=>n+x.seats,0),votes:parts.reduce((n,x)=>n+x.votes,0),components:parts,note:parts.map(x=>x.id+': '+x.seats+' seats').join('; ')+'. 2015 separate electoral lists; shown separately only for the FA lineage.'}})})}
  const count=y=>visibleRows(y).filter(r=>match(r)).reduce((s,r)=>s+r.seats,0);
  const shortName=r=>({'Podemos-confluences':'Allies','Podemos-alone':'Podemos','Mas Pais':'Más País','FV':'FV','PSP-US':'PSP'})[r.id]||r.id;
@@ -42,7 +42,7 @@ window.V20=(()=>{
  const observer=new IntersectionObserver(es=>es.forEach(({target,isIntersecting})=>{if(!isIntersecting)return;observer.unobserve(target);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;target.querySelectorAll('.v20-block').forEach((g,i)=>{let y=+g.dataset.v20Y;g.animate([{transform:`translateY(${y-410}px)`,opacity:0},{transform:`translateY(${y}px)`,opacity:1}],{duration:480,delay:Math.min(420,Math.floor(i/8)*13),easing:'cubic-bezier(.22,.8,.2,1)',fill:'backwards'})})}),{threshold:.22});
  const watch=()=>{let el=document.querySelector('#full-parliament-history');if(el&&!el.dataset.v20Observed){el.dataset.v20Observed='1';observer.observe(el)}};new MutationObserver(watch).observe(document.querySelector('#app'),{childList:true,subtree:true});
 
- /* V25: party deck — flip through parties and their posters like a deck of cards */
+
  let deckId=null,deckBusy=0;
  const rmo=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,deckList=()=>{let q=partySearch.trim().toLowerCase();return D.parties.filter(p=>(partyScope==='all'||(partyScope==='major')===p.major)&&(!q||(p.name+' '+p.id).toLowerCase().includes(q)))};
  const slidesOf=p=>{let e=A.parties[p.id].posters||[],r=e.filter(x=>x.file);return r.length?r:e.length?e:[{}]},curOf=p=>(posterIndex[p.id]||0)%slidesOf(p).length;
@@ -64,14 +64,6 @@ window.V20=(()=>{
   const cap=document.querySelector('#pd-cap');cap.innerHTML=caption(sl[cur],p);if(!rmo())cap.animate([{opacity:0,transform:`translateY(${step>0?8:-8}px)`},{opacity:1,transform:'none'}],{duration:300});document.querySelector('#pd-count').textContent=`${cur+1} / ${n}`;const z=document.querySelector('.pd-zoom');if(z)z.hidden=!sl[cur].file}
  function zoomPoster(){const p=D.parties.find(x=>x.id===deckId),s=slidesOf(p)[curOf(p)];if(!s||!s.file)return;const dlg=document.createElement('dialog');dlg.className='v20-poster-dialog';dlg.innerHTML=`<button aria-label="Close poster">Close ×</button><img src="${esc(s.file)}" alt="${esc(s.title||p.id)}">`;dlg.querySelector('button').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});dlg.addEventListener('close',()=>dlg.remove());document.body.append(dlg);dlg.showModal()}
  function refreshRail(){const list=deckList(),r=document.querySelector('#pd-rail');if(!r)return;if(!list.some(p=>p.id===deckId)&&list.length){deckId=list[0].id;document.querySelector('#pd-stage').innerHTML=stageHTML(list[0],list);enterDeck(1)}r.innerHTML=railHTML(list);document.querySelector('#pd-total').textContent=list.length+' parties';placeInd(false);if(!list.length)document.querySelector('#pd-stage').innerHTML='<p class="pd-empty">No matching parties.</p>'}
- // V32: mouse/pen drag-to-scroll. Touch keeps native momentum scrolling.
- let railDrag=null,railSuppress=0;
- document.addEventListener('pointerdown',e=>{const rail=e.target.closest('#pd-rail');if(!rail||e.pointerType==='touch'||e.button!==0)return;railDrag={rail,id:e.pointerId,x:e.clientX,left:rail.scrollLeft,moved:false};railSuppress=0;});
- document.addEventListener('dragstart',e=>{if(e.target.closest('#pd-rail'))e.preventDefault()});
- document.addEventListener('pointermove',e=>{const d=railDrag;if(!d||d.id!==e.pointerId)return;if(!d.moved&&Math.abs(e.clientX-d.x)<5)return;if(!d.moved){d.moved=true;d.rail.classList.add('dragging');d.rail.setPointerCapture(e.pointerId)}d.rail.scrollLeft=d.left+d.x-e.clientX;e.preventDefault()},{passive:false});
- function endRailDrag(e){const d=railDrag;if(!d||d.id!==e.pointerId)return;railDrag=null;if(d.moved){railSuppress=Date.now()+350;d.rail.classList.remove('dragging');if(d.rail.hasPointerCapture(e.pointerId))d.rail.releasePointerCapture(e.pointerId)}}
- document.addEventListener('pointerup',endRailDrag);document.addEventListener('pointercancel',endRailDrag);
- document.addEventListener('click',e=>{if(e.target.closest('#pd-rail')&&Date.now()<railSuppress){e.preventDefault();e.stopImmediatePropagation()}},true);
  let sx=null;
  document.addEventListener('pointerdown',e=>{sx=e.target.closest('.pd-deck')?e.clientX:null});
  document.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){flip(dx<0?1:-1);deckBusy=Date.now()}});

@@ -1,4 +1,4 @@
-/* Additional broadcast datasets, 26 Nov 2026. Original V7 data unchanged except added transfer source. */
+
 window.BROADCAST_EXTRA={
  exit:[
  {id:'2023-gad3',date:'July 2023',source:'GAD3 · Mediaset',method:'Election-night survey',url:'https://www.telecinco.es/noticias/espana/20230723/elecciones-generales-2023-sondeo-gad3-telecinco-da-ganador-pp-150-escanos-gobernara-con-vox_18_010111886.html',rows:[['PP',150,150,137],['PSOE',112,112,121],['Vox',31,31,33],['Sumar',27,27,31]],groups:[['PP + Vox',['PP','Vox']],['PSOE + Sumar',['PSOE','Sumar']]]},

@@ -1,5 +1,5 @@
 'use strict';
-/* V8.1 addon (after app.js): fluid page entrances, falling investiture blocks, count-ups, arc sweeps, presentation mode. */
+
 (()=>{
 let govShown=false;const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ease=t=>1-Math.pow(1-t,3),EZ='cubic-bezier(.22,.8,.2,1)';let tok=0;
@@ -36,14 +36,14 @@ window.coalResult=function(){const t=$('#hemicycle text[font-size="54"]'),prev=t
  const n=$('#hemicycle text[font-size="54"]');if(!n)return;const to=parseFloat(n.textContent),pct=n.textContent.includes('%');
  if(prev!=null&&pm===pct)count(n,prev,to,v=>pct?fmt(v)+'%':fmt(v,0));
  if(!rm())$('.coal-big strong')?.animate([{transform:'scale(1.06)'},{transform:'none'}],{duration:260,easing:'ease-out'})};
-/* investiture: clearer tooltips + blocks fall into each column */
+
 const STATUS={'abstentions':'ABSTAINED','external yes votes':'Voted YES · outside government','government yes votes':'Voted YES · governing party','government seats':'Governing party seats'};
 function polishGov(svg){svg.removeAttribute('data-wait');svg.closest('.card')?.querySelectorAll('.gov-legend.on,.gov-note.on').forEach(e=>{if(!rm())e.animate([{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:320,easing:EZ})});const first=!govShown;govShown=true;const gs=[...svg.querySelectorAll('g[clip-path]')];
  gs.forEach((g,i)=>{let j=0,go=first;[...g.children].forEach(el=>{
   if(el.matches('rect[data-tip]')){const L=el.dataset.tip.split('\n'),m=(L[1]||'').match(/^(.+?): (\d+) (.*)$/);
    if(m){const t=`${m[1]} · ${m[2]} seats\n${STATUS[m[3]]||m[3]}\n${L[0]}`;el.dataset.tip=t;el.setAttribute('aria-label',t.replace(/\n/g,'. '));
     go=first||m[3]==='abstentions'||m[3]==='external yes votes'}j++}
-  /* first view: everything falls; later toggles: only the newly added investiture blocks fall, government bars stay put */
+
   if(go&&!rm())el.animate([{transform:'translateY(-340px)'},{transform:'translateY(0)'}],{duration:560,delay:i*26+Math.max(0,j-1)*48,easing:'cubic-bezier(.3,1.25,.55,1)',fill:'backwards'})})})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);polishGov(e.target)}}),{threshold:.35});
 function watch(g){g.dataset.v8=1;const r=g.getBoundingClientRect(),vis=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(r.height>0&&vis>=.35*r.height)polishGov(g);else{g.setAttribute('data-wait','');io.observe(g)}}
@@ -54,7 +54,7 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.no
  const g=n.id==='government-history'?n:n.querySelector?.('#government-history');if(g&&!g.dataset.v8)watch(g)
  metrics(n)}}).observe($('#app'),{childList:true,subtree:true});
 {const g=$('#government-history');if(g)watch(g)}
-/* presentation mode */
+
 function pm(on){document.body.classList.toggle('pm',on===undefined?!document.body.classList.contains('pm'):on);
  if(document.body.classList.contains('pm'))document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen?.()}
 const nav=$('nav'),b=document.createElement('button');b.id='pm-btn';b.textContent='⛶ Presentation';b.title='Hide header/footer (P)';b.onclick=()=>pm();nav.after(b);
