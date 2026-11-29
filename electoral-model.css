@@ -1,0 +1,30 @@
+.em-card { margin: 18px 0; }
+.em-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:18px 0; }
+.em-toolbar h2 { margin:0; font-size:1.2rem; }
+.em-tabs,.em-scenario-tabs { display:flex; gap:5px; flex-wrap:wrap; }
+.em-tabs button,.em-scenario-tabs button { color:#dce7f2; background:#0a3057; border:1px solid #426783; padding:9px 16px; border-radius:22px; font:inherit; font-weight:600; cursor:pointer; }
+.em-tabs button.active,.em-scenario-tabs button.active { background:#eab00f; color:#092d52; border-color:#eab00f; }
+.em-scenario-tabs { margin:10px 0 20px; }
+.em-scenario-tabs button { display:flex; align-items:center; gap:10px; border-radius:10px; }
+.em-scenario-tabs button strong { font-size:.95rem; }
+.em-source-dates,.em-note { color:#b9d1e6; font-size:.78rem; line-height:1.5; }
+.em-note { margin:8px 0 0; }
+.em-card a,.em-source-dates a { color:#a9d3f2; text-decoration:underline; text-underline-offset:3px; }
+.em-stats { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0; }
+.em-stat { padding:12px 18px; flex:1 1 150px; background:#123e65; border:1px solid #345c7b; border-radius:10px; }
+.em-stat span { display:block; color:#b9d1e6; font-size:.77rem; }
+.em-stat strong { color:#fff; font-size:1.8rem; font-weight:800; line-height:1.3; }
+.em-scenario-detail { display:flex; align-items:center; gap:20px; }
+.em-scenario-detail>div:first-child { flex:1; }
+.em-scenario-detail h3 { margin:0 0 5px; }
+.em-scenario-detail p { margin:5px 0; }
+.em-scenario-detail .em-stat { flex:0 1 180px; }
+.em-seat-legend { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:.8rem; }
+.em-seat-legend span { display:flex; align-items:center; gap:5px; }
+.em-seat-legend i { width:10px; height:10px; border-radius:50%; }
+.em-toolbar select { color:#e6f0fa; background:#103e67; border:1px solid #426783; padding:7px 10px; border-radius:8px; font:inherit; }
+.em-sources { margin-bottom:24px; }
+@media(max-width:700px) { .em-toolbar,.em-scenario-detail { align-items:stretch; flex-direction:column; } .em-scenario-detail .em-stat { flex:auto; } .em-card .svgwrap { overflow-x:auto; } .em-card .svgwrap svg { min-width:650px; } .em-scenario-tabs button { font-size:.78rem; padding:7px 10px; } }
+.em-category-key { display:flex; flex-wrap:wrap; align-items:center; gap:8px 15px; margin:10px 0; font-size:.78rem; }
+.em-category-key span { display:inline-flex; align-items:center; gap:5px; }
+.em-category-key i { display:inline-block; width:10px; height:10px; border-radius:2px; }
