@@ -325,6 +325,33 @@ window.CAMPAIGN_ASSETS={
           "source": "User-supplied English-language version; official status not independently verified",
           "date": "",
           "language": "en"
+        },
+        {
+          "file": "poster-PP-3.png",
+          "title": "English-language campaign letter",
+          "slogan": "At last",
+          "translation": "",
+          "source": "User-supplied English-language version; official status not independently verified",
+          "date": "",
+          "language": "en"
+        },
+        {
+          "file": "poster-PP-4.png",
+          "title": "Contract with Spain leaflet",
+          "slogan": "Contract with Spain",
+          "translation": "",
+          "source": "User-supplied English-language version; official status not independently verified",
+          "date": "",
+          "language": "en"
+        },
+        {
+          "file": "poster-PP-5.png",
+          "title": "Feijóo campaign poster",
+          "slogan": "El cambio necesario · Feijóo presidente",
+          "translation": "The change Spain needs · Feijóo for prime minister",
+          "source": "User-supplied artwork; publication and date not independently verified",
+          "date": "",
+          "language": "es"
         }
       ]
     },
@@ -382,6 +409,24 @@ window.CAMPAIGN_ASSETS={
           "source": "User-supplied English-language version; official status not independently verified",
           "date": "",
           "language": "en"
+        },
+        {
+          "file": "poster-Vox-3.png",
+          "title": "Youth-targeted campaign letter",
+          "slogan": "It’s common sense",
+          "translation": "",
+          "source": "User-supplied English-language version; official status not independently verified",
+          "date": "",
+          "language": "en"
+        },
+        {
+          "file": "poster-Vox-4.png",
+          "title": "General campaign letter",
+          "slogan": "It’s common sense",
+          "translation": "",
+          "source": "User-supplied English-language version; official status not independently verified",
+          "date": "",
+          "language": "en"
         }
       ]
     },
@@ -424,6 +469,15 @@ window.CAMPAIGN_ASSETS={
           "source": "User-supplied English-language version; official status not independently verified",
           "date": "",
           "language": "en"
+        },
+        {
+          "file": "poster-FA-5.png",
+          "title": "Remontada Ada poster",
+          "slogan": "Remontada · Este domingo nos van a oír",
+          "translation": "Comeback · This Sunday they will hear us",
+          "source": "User-supplied artwork; publication and date not independently verified",
+          "date": "",
+          "language": "es"
         }
       ]
     },
@@ -444,6 +498,15 @@ window.CAMPAIGN_ASSETS={
           "file": "poster-Podemos-2.jpg",
           "title": "English-language campaign poster",
           "slogan": "Peace, housing and work",
+          "translation": "",
+          "source": "User-supplied English-language version; official status not independently verified",
+          "date": "",
+          "language": "en"
+        },
+        {
+          "file": "poster-Podemos-3.png",
+          "title": "Montero–Rufián joint letter",
+          "slogan": "Peace, homes and jobs",
           "translation": "",
           "source": "User-supplied English-language version; official status not independently verified",
           "date": "",
@@ -477,6 +540,24 @@ window.CAMPAIGN_ASSETS={
           "file": "poster-SALF-3.jpg",
           "title": "English-language fundraising poster",
           "slogan": "Alvise. A country’s hope",
+          "translation": "",
+          "source": "User-supplied English-language version; official status not independently verified",
+          "date": "",
+          "language": "en"
+        },
+        {
+          "file": "poster-SALF-4.png",
+          "title": "Fundraising mailer",
+          "slogan": "Vote · The party’s over",
+          "translation": "",
+          "source": "User-supplied English-language version; official status not independently verified",
+          "date": "",
+          "language": "en"
+        },
+        {
+          "file": "poster-SALF-5.png",
+          "title": "Programme mailer with QR code",
+          "slogan": "Vote · The party’s over",
           "translation": "",
           "source": "User-supplied English-language version; official status not independently verified",
           "date": "",
@@ -713,6 +794,15 @@ window.CAMPAIGN_ASSETS={
           "source": "User-supplied artwork; publication and date not independently verified",
           "date": "",
           "language": "es"
+        },
+        {
+          "file": "poster-D21-2.png",
+          "title": "Issue campaign poster",
+          "slogan": "The power is yours",
+          "translation": "",
+          "source": "User-supplied English-language version; official status not independently verified",
+          "date": "",
+          "language": "en"
         }
       ],
       "color": "#feff37"

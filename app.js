@@ -928,9 +928,141 @@ function mapsHistory() {
     let years = D.history.filter(r => r[0] !== '2026').map(r => r[0]), visible = mapState.mode === 'all' ? years : [mapState.year], parties = [...new Set(visible.flatMap(y => Object.values(WIN[y])))].filter(Boolean);
     return `<div class="card"><div class="charthead"><h2>Most-voted party by province, 1977–2023</h2>${mapState.mode === 'single' ? exportButton('province-map') : ''}</div><div class="map-controls"><div class="seg" aria-label="Map view"><button data-map-mode="all" class="${mapState.mode === 'all' ? 'active' : ''}">All elections</button><button data-map-mode="single" class="${mapState.mode === 'single' ? 'active' : ''}">Single election</button></div></div>${mapState.mode === 'single' ? `<div class="map-year-strip" aria-label="Choose election">${years.map(y => `<button data-map-year="${E(y)}" class="${y === mapState.year ? 'active' : ''}" aria-pressed="${y === mapState.year}">${E(y)}</button>`).join('')}</div>` : ''}<div class="legend map-leg">${parties.map(k => `<span class="item"><i class="swatch" style="background:${hc(k)}"></i>${E(k)}</span>`).join('')}</div>${mapState.mode === 'all' ? `<div class="map-grid">${years.map(y => `<button class="map-tile" data-map-year="${E(y)}"><strong>${E(y)}</strong>${provinceMap(y, true)}</button>`).join('')}</div>` : `<div class="map-single">${provinceMap(mapState.year)}</div>`}<div class="map-caption">Historical map reconstructed from Politizados; provincial labels cross-checked for the islands, cities and Basque Country.</div></div>`;
 }
+const EU_COUNCIL_GROUPS = {
+    'EPP': { color: '#3e97ff', code: 'EPP', countries: ['HR', 'DE', 'LU', 'FI', 'HU', 'PL', 'AT', 'GR', 'PT', 'SE', 'SI'] },
+    'Renew': { color: '#f1c40f', code: 'Renew', countries: ['IE', 'RO', 'EE', 'FR', 'NL'] },
+    'S&D': { color: '#f23e4f', code: 'S&D', countries: ['ES', 'MT', 'DK'] },
+    'Unaffiliated': { color: '#b4b9c1', code: 'UNA', countries: ['BG', 'CY', 'LT'] },
+    'ECR': { color: '#2149e4', code: 'ECR', countries: ['IT', 'BE', 'LV'] },
+    'PfE': { color: '#1f1f1f', code: 'PfE', countries: ['CZ'] },
+    'NI': { color: '#7e8795', code: 'NI', countries: ['SK'] },
+    'The Left': { color: '#8d1730', code: 'The Left', countries: [] },
+    'ESN': { color: '#8b4b26', code: 'ESN', countries: [] }
+};
+const EU_COUNTRY_GROUP = Object.fromEntries(Object.entries(EU_COUNCIL_GROUPS).flatMap(([group, info]) => info.countries.map(code => [code, group])));
+function councilHemicycle() {
+    const order = ['S&D', 'Renew', 'Unaffiliated', 'EPP',
+        'ECR', 'PfE', 'NI'];
+    const members = order.flatMap(group => EU_COUNCIL_GROUPS[group].countries);
+    const seats = [
+        { radius: 85, count: 7 },
+        { radius: 128, count: 9 },
+        { radius: 171, count: 11 }
+    ].flatMap(({ radius, count }) => Array.from({ length: count }, (_, index) => {
+        const angle = Math.PI - index * Math.PI / (count - 1);
+        return { angle, radius, x: 200 + radius * Math.cos(angle), y: 195 - radius * Math.sin(angle) };
+    })).sort((a, b) => b.angle - a.angle || b.radius - a.radius);
+    const dots = seats.map(({ x, y }, index) => {
+        const code = members[index], group = EU_COUNTRY_GROUP[code];
+        const name = window.EUROPE_GEOMETRY.find(country => country.code === code).name;
+        return `<g class="eu-seat" data-eu-country="${code}" tabindex="0" role="button" aria-pressed="false" aria-label="${E(name + ' · ' + group)}">
+            <circle cx="${x}" cy="${y}" r="16" fill="${EU_COUNCIL_GROUPS[group].color}" stroke="#0b3b68" stroke-width="1.5"/>
+            <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${['Renew', 'Unaffiliated'].includes(group) ? '#102e4b' : '#fff'}">${code}</text>
+        </g>`;
+    }).join('');
+    return `<svg class="eu-council-svg" viewBox="0 0 400 225" role="group" aria-label="European Council, 27 members by political family">
+        ${dots}
+        <text x="200" y="175" text-anchor="middle" font-size="39" font-weight="800" fill="#fff">27</text>
+        <text x="200" y="193" text-anchor="middle" font-size="10" letter-spacing="1.4" fill="#c2d9eb">MEMBERS</text>
+    </svg>`;
+}
+function councilMap() {
+    const paths = window.EUROPE_GEOMETRY.map(({ name, code, path }) => {
+        const group = EU_COUNTRY_GROUP[code];
+        const fill = group ? EU_COUNCIL_GROUPS[group].color : '#42617d';
+        const label = group ? `${name} · ${group}` : name;
+        return `<path d="${path}" fill="${fill}" fill-rule="evenodd" class="eu-country${group ? ' eu-member' : ''}"
+            ${group ? `data-eu-country="${code}" tabindex="0" role="button" aria-pressed="false" aria-label="${E(label)}"` : ''}/>`;
+    }).join('');
+    return `<svg class="eu-map-svg" viewBox="0 0 590 470" role="group" aria-label="Map of European countries coloured by European Council political family">${paths}<path class="eu-map-outline" aria-hidden="true" fill="none" pointer-events="none"/></svg>`;
+}
+function euCouncilCard() {
+    const legend = Object.entries(EU_COUNCIL_GROUPS).map(([name, info]) => `<div class="eu-legend-row">
+        <span><i style="background:${info.color}"></i>${E(name)}</span>
+        <span class="eu-legend-bar"><i style="width:${info.countries.length / 11 * 100}%;background:${info.color}"></i></span>
+        <b>${info.countries.length}</b>
+    </div>`).join('');
+    return `<section class="card eu-council-card">
+        <div class="charthead"><h2>European Council</h2><span class="coal-source">November 2026 · Europe Elects</span></div>
+        <div class="eu-history-grid">
+            <div class="eu-council-stage">${councilHemicycle()}<div class="eu-council-legend">${legend}</div></div>
+            <div class="eu-map-stage">${councilMap()}</div>
+        </div>
+    </section>`;
+}
+function updateCouncilHighlight(card) {
+    const active = card.dataset.hoveredCountry || card.dataset.focusedCountry || card.dataset.selectedCountry;
+    card.querySelectorAll('[data-eu-country]').forEach(node => {
+        const code = node.dataset.euCountry;
+        node.classList.toggle('eu-highlighted', code === active);
+        node.setAttribute('aria-pressed', String(code === card.dataset.selectedCountry));
+    });
+    const outline = card.querySelector('.eu-map-outline');
+    const country = card.querySelector('.eu-member.eu-highlighted');
+    if (country)
+        outline.setAttribute('d', country.getAttribute('d'));
+    else
+        outline.removeAttribute('d');
+}
+function councilCountryTarget(target) {
+    return target instanceof Element ? target.closest('.eu-council-card [data-eu-country]') : null;
+}
+app.addEventListener('pointerover', event => {
+    const node = councilCountryTarget(event.target);
+    if (!node || node.contains(event.relatedTarget))
+        return;
+    const card = node.closest('.eu-council-card');
+    card.dataset.hoveredCountry = node.dataset.euCountry;
+    updateCouncilHighlight(card);
+});
+app.addEventListener('pointerout', event => {
+    const node = councilCountryTarget(event.target);
+    if (!node || node.contains(event.relatedTarget))
+        return;
+    const card = node.closest('.eu-council-card');
+    delete card.dataset.hoveredCountry;
+    updateCouncilHighlight(card);
+});
+app.addEventListener('focusin', event => {
+    const node = councilCountryTarget(event.target);
+    if (!node || !node.matches(':focus-visible'))
+        return;
+    const card = node.closest('.eu-council-card');
+    card.dataset.focusedCountry = node.dataset.euCountry;
+    updateCouncilHighlight(card);
+});
+app.addEventListener('focusout', event => {
+    const node = councilCountryTarget(event.target);
+    if (!node)
+        return;
+    const card = node.closest('.eu-council-card');
+    delete card.dataset.focusedCountry;
+    updateCouncilHighlight(card);
+});
+function selectCouncilCountry(node) {
+    const card = node.closest('.eu-council-card');
+    const code = node.dataset.euCountry;
+    if (card.dataset.selectedCountry === code)
+        delete card.dataset.selectedCountry;
+    else
+        card.dataset.selectedCountry = code;
+    updateCouncilHighlight(card);
+}
+app.addEventListener('click', event => {
+    const node = councilCountryTarget(event.target);
+    if (node)
+        selectCouncilCountry(node);
+});
+app.addEventListener('keydown', event => {
+    const node = councilCountryTarget(event.target);
+    if (!node || !['Enter', ' '].includes(event.key))
+        return;
+    event.preventDefault();
+    selectCouncilCountry(node);
+});
 function historicalExtras() {
     installProvinceDefs();
-    return `<div class="extra-history">${twoPartyHistory()}<div id="gov-history-slot">${governmentHistory()}</div>${V20.historyPanel()}<div id="map-history-slot">${mapsHistory()}</div></div>`;
+    return `<div class="extra-history">${twoPartyHistory()}<div id="gov-history-slot">${governmentHistory()}</div>${V20.historyPanel()}<div id="map-history-slot">${mapsHistory()}</div>${euCouncilCard()}</div>`;
 }
 function tabKey(el) {
     return [...el.querySelectorAll('button')].map(b => Object.keys(b.dataset).filter(k => !['val', 'h'].includes(k)).join(',') + ':' + (b.dataset.h || '') + ':' + b.textContent.trim()).join('|');

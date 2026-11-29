@@ -67,10 +67,27 @@ function genderAgeSection() {
     return `<div class="card gender-disclosure bx-gender-age ${bx.genderAge ? 'open' : ''}"><button class="gender-toggle" data-bx="genderAge" aria-expanded="${bx.genderAge}"><span>Gender gap by age <small>· under 35</small></span><span class="chevron" aria-hidden="true">⌄</span></button><div class="gender-reveal" ${bx.genderAge ? '' : 'inert'}><div class="gender-inner"><h2>Young voters · men vs women</h2><div class="bx-inline-legend"><span><i style="opacity:.55"></i> Men (approx.)</span><span><i></i> Women</span></div>${svg('gender-age-cross', W, H, out)}</div></div></div>`;
 }
 function systemsPage() {
-    app.innerHTML = hero('SPAIN · ELECTORAL SYSTEM', 'How Spain elects its parliament', '', 'CONGRESS & SENATE') + `<div class="card bx-systems-control sticky-tools">${bxSeg('system', [['senate', 'Senate · limited vote'], ['dhondt', 'Congress · D’Hondt']], bx.system)}</div>` + (bx.system === 'senate' ? senatePageContent() : dhondtPageContent());
+    app.innerHTML = hero('SPAIN · ELECTORAL SYSTEM', 'How Spain elects its parliament', '', 'CONGRESS & SENATE') + `<div class="card bx-systems-control sticky-tools">${bxSeg('system', [['senate', 'Senate · limited vote'], ['dhondt', 'Congress · D’Hondt'], ['ballots', 'Ballots']], bx.system)}</div>` + (bx.system === 'senate' ? senatePageContent() : bx.system === 'ballots' ? ballotsPageContent() : dhondtPageContent());
 }
 function senatePageContent() {
     return `<div class="card bx-senate-animation"><div class="charthead"><h2>How the Senate is elected</h2>${bxLink('senate-animation.html', 'Open full screen')}</div><iframe class="bx-senate-frame" src="senate-animation.html" title="Animated explanation of Senate elections" allowfullscreen></iframe></div><div class="card"><div class="charthead"><h2>Why the 2026 alliances matter</h2></div><div class="bx-grid3"><div class="metric"><small>Typical mainland province</small><strong>4</strong><div class="detail">Senators elected</div></div><div class="metric"><small>Each voter</small><strong>≤ 3</strong><div class="detail">Candidates marked</div></div><div class="metric"><small>Result</small><strong>Top 4</strong><div class="detail">Candidates win</div></div></div><p class="bx-small">Islands and autonomous cities have different seat and vote limits. The example above assumes complete coordination, not an actual projection.</p></div><div class="card"><div class="charthead"><h2>Senate electoral agreements</h2>${bxSeg('pact', [['left', 'Left · PSOE + FA'], ['right', 'Right · PP + Vox']], bx.pact)}</div><div id="bx-pact-map">${pactMapContent()}</div></div><div class="card bx-explainer"><h2>Follow the Senate on election night</h2><div class="bx-links">${bxLink('https://29neleccionesgenerales.es/', 'Official results')}${bxLink('https://cadenaser.com/espana/elecciones/generales/senado/', 'Cadena SER Senate count')}${bxLink('https://electomania.es/calcusenado2026/', 'Electomanía Senate simulator')}${bxLink('https://www.el176.es/senado/', 'Seat projections')}</div></div>`;
+}
+function ballotFigure(src, title) {
+    return `<figure class="bx-ballot-card">
+        <button type="button" class="bx-ballot-zoom" data-bx-image="${E(src)}"
+            data-bx-title="${E(title)}" aria-label="Enlarge ${E(title)}">
+            <img src="${E(src)}" alt="${E(title)}">
+        </button>
+    </figure>`;
+}
+function ballotsPageContent() {
+    return `<div class="card bx-ballots-panel">
+        <div class="bx-ballot-gallery">
+            ${ballotFigure('ballot-envelopes-example.png', 'Election envelopes')}
+            ${ballotFigure('ballot-senate-example.png', 'Senate ballot')}
+            ${ballotFigure('ballot-congress-example.png', 'Congress ballot')}
+        </div>
+    </div>`;
 }
 function pactStatusFor(n, side) {
     if (side === 'right') {
@@ -146,6 +163,23 @@ function updateDh() {
     }
 }
 function bxClick(e) {
+    const zoom = e.target.closest('[data-bx-image]');
+    if (zoom) {
+        let dlg = document.querySelector('.bx-image-dialog');
+        if (!dlg) {
+            dlg = document.createElement('dialog');
+            dlg.className = 'bx-image-dialog';
+            dlg.innerHTML = `<button aria-label="Close image">Close ×</button><figure><img alt=""></figure>`;
+            dlg.querySelector('button').onclick = () => dlg.close();
+            dlg.addEventListener('click', ev => { if (ev.target === dlg)
+                dlg.close(); });
+            document.body.appendChild(dlg);
+        }
+        dlg.querySelector('img').src = zoom.dataset.bxImage;
+        dlg.querySelector('img').alt = zoom.dataset.bxTitle || '';
+        dlg.showModal();
+        return;
+    }
     const b = e.target.closest('button[data-bx]');
     if (!b)
         return;

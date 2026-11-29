@@ -306,10 +306,12 @@
         }
         dock.classList.add('has');
         dock.innerHTML = cards.map((c, i) => `<button type="button" data-dock="${i}" aria-label="${titleOf(c).replace(/"/g, '')}"><span>${titleOf(c).replace(/</g, '&lt;')}</span><i></i></button>`).join('');
-        spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
-            const i = cards.indexOf(e.target);
-            $$('#dock button').forEach((b, j) => b.classList.toggle('on', j === i));
-        } }), { rootMargin: '-30% 0px -60% 0px' });
+        spy = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) {
+                const i = cards.indexOf(e.target);
+                $$('#dock button').forEach((b, j) => b.classList.toggle('on', j === i));
+            }
+        }), { rootMargin: '-30% 0px -60% 0px' });
         cards.forEach(c => spy.observe(c));
     }
     const later = () => { clearTimeout(t); t = setTimeout(buildDock, 180); };
@@ -317,11 +319,22 @@
     window.addEventListener('resize', later);
     later();
     const go = i => { const c = cards[Math.max(0, Math.min(cards.length - 1, i))]; c && c.scrollIntoView({ behavior: rm() ? 'auto' : 'smooth', block: 'start' }); };
-    dock.addEventListener('click', e => { const b = e.target.closest('[data-dock]'); if (b)
-        go(+b.dataset.dock); });
-    function jump(d) { if (!cards.length)
-        buildDock(); const y = innerHeight * .35; let cur = -1; cards.forEach((c, i) => { if (c.getBoundingClientRect().top <= y)
-        cur = i; }); go(cur + d); }
+    dock.addEventListener('click', e => {
+        const b = e.target.closest('[data-dock]');
+        if (b)
+            go(+b.dataset.dock);
+    });
+    function jump(d) {
+        if (!cards.length)
+            buildDock();
+        const y = innerHeight * .35;
+        let cur = -1;
+        cards.forEach((c, i) => {
+            if (c.getBoundingClientRect().top <= y)
+                cur = i;
+        });
+        go(cur + d);
+    }
     const help = document.createElement('div');
     help.id = 'keys-help';
     help.hidden = true;
@@ -352,11 +365,13 @@
             jump(-1);
         }
     });
-    const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
-        rio.unobserve(e.target);
-        if (!rm())
-            e.target.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: EZ, fill: 'backwards' });
-    } }), { rootMargin: '0px 0px -10% 0px' });
+    const rio = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) {
+            rio.unobserve(e.target);
+            if (!rm())
+                e.target.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: EZ, fill: 'backwards' });
+        }
+    }), { rootMargin: '0px 0px -10% 0px' });
     const bp = window.page;
     window.page = function () { bp(); $$('#app .card').filter(c => c.getBoundingClientRect().top > innerHeight * .95).forEach(c => rio.observe(c)); };
     const SHORT = { '40dB': '40dB', 'Sigma Dos': 'Sigma Dos', 'Sociométrica': 'Sociométrica', 'NC Report': 'NC Report', 'CIS': 'CIS', 'Target Point': 'Target Point', 'ElectoPanel': 'ElectoPanel' };
@@ -373,8 +388,13 @@
             seg.innerHTML = '<i class="tr-ind"></i>' + [...sel.options].map(o => `<button type="button" data-v="${o.value}" class="${o.selected ? 'on' : ''}" aria-pressed="${o.selected}">${SHORT[o.value] || o.value}</button>`).join('');
             lab.after(seg);
             lab.style.display = 'none';
-            seg.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b || b.classList.contains('on'))
-                return; sel.value = b.dataset.v; sel.dispatchEvent(new Event('change', { bubbles: true })); });
+            seg.addEventListener('click', e => {
+                const b = e.target.closest('[data-v]');
+                if (!b || b.classList.contains('on'))
+                    return;
+                sel.value = b.dataset.v;
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
+            });
             const on = seg.querySelector('.on'), ind = seg.querySelector('.tr-ind');
             if (on) {
                 const to = { x: on.offsetLeft, w: on.offsetWidth }, from = prevInd || to;
@@ -391,34 +411,102 @@
                 $$('#app .trend-viewport svg,#app > .card:not(.trend-compact) svg').forEach((s, i) => s.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, delay: i * 120, easing: EZ, fill: 'backwards' }));
         };
 })();
-
-/* V42: model tab animation + generic gliding indicator */
-(()=>{const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,EZ='cubic-bezier(.22,.8,.2,1)',prev={};
-window.emAfter=function(dir){if(document.querySelector('.em-mode')&&window.emMorph)setTimeout(()=>window.emMorph(null),0);const nav=document.querySelector('.em-nav');if(nav){const on=nav.querySelector('.on'),ind=nav.querySelector('.tr-ind');if(on&&ind){const to={x:on.offsetLeft,w:on.offsetWidth},from=prev.em||to;ind.style.transition='none';ind.style.width=from.w+'px';ind.style.transform=`translateX(${from.x}px)`;void ind.offsetWidth;ind.style.transition='';ind.style.width=to.w+'px';ind.style.transform=`translateX(${to.x}px)`;prev.em=to}}
- if(rm())return;const v=document.querySelector('#em-view');if(!v)return;
- v.animate([{opacity:0,transform:`translateX(${dir*30}px)`},{opacity:1,transform:'none'}],{duration:380,easing:EZ});
- v.querySelectorAll('svg').forEach(svg=>{const hist=/seat-distribution|em-gap/.test(svg.id);let i=0;svg.querySelectorAll('rect').forEach(r=>{if(r.getAttribute('fill')==='#123e65')return;r.style.transformBox='fill-box';r.style.transformOrigin=hist?'50% 100%':'0 50%';r.animate([{transform:hist?'scaleY(0)':'scaleX(0)'},{transform:'none'}],{duration:650,delay:120+Math.min(i++,40)*16,easing:EZ,fill:'backwards'})});
-  svg.querySelectorAll('text').forEach(t=>t.animate([{opacity:0},{opacity:1}],{duration:420,delay:520,fill:'backwards'}))})};
-if(document.querySelector('.em-nav'))window.emAfter(0);
-if(document.fonts)document.fonts.ready.then(()=>{const n=document.querySelector('.em-nav'),on=n&&n.querySelector('.on'),ind=n&&n.querySelector('.tr-ind');if(on&&ind){ind.style.transition='none';ind.style.width=on.offsetWidth+'px';ind.style.transform=`translateX(${on.offsetLeft}px)`;void ind.offsetWidth;ind.style.transition=''}});
+(() => {
+    const rm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, EZ = 'cubic-bezier(.22,.8,.2,1)', prev = {};
+    window.emAfter = function (dir) {
+        if (document.querySelector('.em-mode') && window.emMorph)
+            setTimeout(() => window.emMorph(null), 0);
+        const nav = document.querySelector('.em-nav');
+        if (nav) {
+            const on = nav.querySelector('.on'), ind = nav.querySelector('.tr-ind');
+            if (on && ind) {
+                const to = { x: on.offsetLeft, w: on.offsetWidth }, from = prev.em || to;
+                ind.style.transition = 'none';
+                ind.style.width = from.w + 'px';
+                ind.style.transform = `translateX(${from.x}px)`;
+                void ind.offsetWidth;
+                ind.style.transition = '';
+                ind.style.width = to.w + 'px';
+                ind.style.transform = `translateX(${to.x}px)`;
+                prev.em = to;
+            }
+        }
+        if (rm())
+            return;
+        const v = document.querySelector('#em-view');
+        if (!v)
+            return;
+        v.animate([{ opacity: 0, transform: `translateX(${dir * 30}px)` }, { opacity: 1, transform: 'none' }], { duration: 380, easing: EZ });
+        v.querySelectorAll('svg').forEach(svg => {
+            const hist = /seat-distribution|em-gap/.test(svg.id);
+            let i = 0;
+            svg.querySelectorAll('rect').forEach(r => { if (r.getAttribute('fill') === '#123e65')
+                return; r.style.transformBox = 'fill-box'; r.style.transformOrigin = hist ? '50% 100%' : '0 50%'; r.animate([{ transform: hist ? 'scaleY(0)' : 'scaleX(0)' }, { transform: 'none' }], { duration: 650, delay: 120 + Math.min(i++, 40) * 16, easing: EZ, fill: 'backwards' }); });
+            svg.querySelectorAll('text').forEach(t => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 520, fill: 'backwards' }));
+        });
+    };
+    if (document.querySelector('.em-nav'))
+        window.emAfter(0);
+    if (document.fonts)
+        document.fonts.ready.then(() => { const n = document.querySelector('.em-nav'), on = n && n.querySelector('.on'), ind = n && n.querySelector('.tr-ind'); if (on && ind) {
+            ind.style.transition = 'none';
+            ind.style.width = on.offsetWidth + 'px';
+            ind.style.transform = `translateX(${on.offsetLeft}px)`;
+            void ind.offsetWidth;
+            ind.style.transition = '';
+        } });
 })();
-
-/* V43: majority <-> full parliament morph (FLIP by colour and row) */
-(()=>{const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,EZ='cubic-bezier(.22,.8,.2,1)';let prevMode=null;
-const keep=r=>r.getAttribute('fill')!=='#123e65'&&r.hasAttribute('width')&&!r.classList.contains('em-ghost');
-window.emSnap=()=>{const s=document.querySelector('#em-scenarios');if(!s)return null;
- return{rects:[...s.querySelectorAll('rect')].filter(keep).map(r=>({f:r.getAttribute('fill'),x:+r.getAttribute('x'),y:+r.getAttribute('y'),w:+r.getAttribute('width'),n:r.cloneNode(true)})),texts:[...s.querySelectorAll('text:not(.em-ghost)')].map(t=>t.cloneNode(true)),lines:[...s.querySelectorAll('line')].map(l=>+l.getAttribute('x1'))}};
-window.emMorph=snap=>{const seg=document.querySelector('.em-mode'),on=seg&&seg.querySelector('.on'),ind=seg&&seg.querySelector('.tr-ind');
- if(on&&ind){const to={x:on.offsetLeft,w:on.offsetWidth},from=prevMode||to;ind.style.transition='none';ind.style.width=from.w+'px';ind.style.transform=`translateX(${from.x}px)`;void ind.offsetWidth;ind.style.transition='';ind.style.width=to.w+'px';ind.style.transform=`translateX(${to.x}px)`;prevMode=to}
- const s=document.querySelector('#em-scenarios');if(!snap||!s||rm())return;const used=new Set(),NS='em-ghost';
- const fade=(el,d,del)=>{el.classList.add(NS);el.style.pointerEvents='none';s.append(el);el.animate([{opacity:1},{opacity:0}],{duration:d,delay:del||0,easing:'ease-out',fill:'forwards'}).onfinish=()=>el.remove()};
- [...s.querySelectorAll('rect')].filter(keep).forEach(r=>{const f=r.getAttribute('fill'),x=+r.getAttribute('x'),y=+r.getAttribute('y'),w=+r.getAttribute('width');
-  const i=snap.rects.findIndex((o,k)=>!used.has(k)&&o.f===f&&Math.abs(o.y-y)<2);r.style.transformBox='fill-box';r.style.transformOrigin='0 50%';
-  if(i>=0){used.add(i);const o=snap.rects[i];r.animate([{transform:`translateX(${o.x-x}px) scaleX(${o.w/w})`},{transform:'none'}],{duration:650,easing:EZ})}
-  else r.animate([{transform:'scaleX(0)',opacity:0},{transform:'none',opacity:1}],{duration:520,delay:220,easing:EZ,fill:'backwards'})});
- snap.rects.forEach((o,k)=>{if(!used.has(k))fade(o.n,260)});
- snap.texts.forEach(t=>fade(t,160));
- s.querySelectorAll('text:not(.em-ghost)').forEach(t=>t.animate([{opacity:0},{opacity:1}],{duration:320,delay:260,fill:'backwards'}));
- [...s.querySelectorAll('line')].forEach((l,i)=>{if(snap.lines[i]!=null){const d=snap.lines[i]-(+l.getAttribute('x1'));if(d)l.animate([{transform:`translateX(${d}px)`},{transform:'none'}],{duration:650,easing:EZ})}})};
-if(document.querySelector('.em-mode'))window.emMorph(null);
+(() => {
+    const rm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, EZ = 'cubic-bezier(.22,.8,.2,1)';
+    let prevMode = null;
+    const keep = r => r.getAttribute('fill') !== '#123e65' && r.hasAttribute('width') && !r.classList.contains('em-ghost');
+    window.emSnap = () => {
+        const s = document.querySelector('#em-scenarios');
+        if (!s)
+            return null;
+        return { rects: [...s.querySelectorAll('rect')].filter(keep).map(r => ({ f: r.getAttribute('fill'), x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), n: r.cloneNode(true) })), texts: [...s.querySelectorAll('text:not(.em-ghost)')].map(t => t.cloneNode(true)), lines: [...s.querySelectorAll('line')].map(l => +l.getAttribute('x1')) };
+    };
+    window.emMorph = snap => {
+        const seg = document.querySelector('.em-mode'), on = seg && seg.querySelector('.on'), ind = seg && seg.querySelector('.tr-ind');
+        if (on && ind) {
+            const to = { x: on.offsetLeft, w: on.offsetWidth }, from = prevMode || to;
+            ind.style.transition = 'none';
+            ind.style.width = from.w + 'px';
+            ind.style.transform = `translateX(${from.x}px)`;
+            void ind.offsetWidth;
+            ind.style.transition = '';
+            ind.style.width = to.w + 'px';
+            ind.style.transform = `translateX(${to.x}px)`;
+            prevMode = to;
+        }
+        const s = document.querySelector('#em-scenarios');
+        if (!snap || !s || rm())
+            return;
+        const used = new Set(), NS = 'em-ghost';
+        const fade = (el, d, del) => { el.classList.add(NS); el.style.pointerEvents = 'none'; s.append(el); el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: d, delay: del || 0, easing: 'ease-out', fill: 'forwards' }).onfinish = () => el.remove(); };
+        [...s.querySelectorAll('rect')].filter(keep).forEach(r => {
+            const f = r.getAttribute('fill'), x = +r.getAttribute('x'), y = +r.getAttribute('y'), w = +r.getAttribute('width');
+            const i = snap.rects.findIndex((o, k) => !used.has(k) && o.f === f && Math.abs(o.y - y) < 2);
+            r.style.transformBox = 'fill-box';
+            r.style.transformOrigin = '0 50%';
+            if (i >= 0) {
+                used.add(i);
+                const o = snap.rects[i];
+                r.animate([{ transform: `translateX(${o.x - x}px) scaleX(${o.w / w})` }, { transform: 'none' }], { duration: 650, easing: EZ });
+            }
+            else
+                r.animate([{ transform: 'scaleX(0)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, delay: 220, easing: EZ, fill: 'backwards' });
+        });
+        snap.rects.forEach((o, k) => { if (!used.has(k))
+            fade(o.n, 260); });
+        snap.texts.forEach(t => fade(t, 160));
+        s.querySelectorAll('text:not(.em-ghost)').forEach(t => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 260, fill: 'backwards' }));
+        [...s.querySelectorAll('line')].forEach((l, i) => { if (snap.lines[i] != null) {
+            const d = snap.lines[i] - (+l.getAttribute('x1'));
+            if (d)
+                l.animate([{ transform: `translateX(${d}px)` }, { transform: 'none' }], { duration: 650, easing: EZ });
+        } });
+    };
+    if (document.querySelector('.em-mode'))
+        window.emMorph(null);
 })();
