@@ -7,7 +7,7 @@ function bxSeg(key, opts, value) {
     return `<div class="seg bx-seg" role="group">${opts.map(([k, label]) => `<button data-bx="${key}" data-value="${E(k)}" class="${k === value ? 'active' : ''}" aria-pressed="${k === value}">${E(label)}</button>`).join('')}</div>`;
 }
 function pollNavigation(current) {
-    return `<div class="bx-route-tabs" aria-label="Polling tools"><a href="#polls" class="${current === 'gaps' ? 'active' : ''}">Polling gaps</a><a href="#trends" class="${current === 'trends' ? 'active' : ''}">Polling trends</a><a href="#model" class="${current === 'model' ? 'active' : ''}">Electoral model</a><a href="#exit" class="${current === 'exit' ? 'active' : ''}">Election-night polls</a></div>`;
+    return `<div class="bx-route-tabs" aria-label="Polling tools"><a href="#polls" class="${current === 'gaps' ? 'active' : ''}">Polling gaps</a><a href="#trends" class="${current === 'trends' ? 'active' : ''}">Polling trends</a><a href="#model" class="${current === 'model' ? 'active' : ''}">Electoral model</a><a href="#exit" class="${current === 'exit' ? 'active' : ''}">Election-night polls</a><a href="#pollerror" class="${current === 'error' ? 'active' : ''}">Poll error 2023</a></div>`;
 }
 function exitPollPage() {
     let p = BX.exit.find(x => x.id === bx.exit), groups = bx.exitView === 'groups', rows = groups ? p.groups.map(([name, keys]) => {

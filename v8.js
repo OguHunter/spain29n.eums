@@ -338,7 +338,7 @@
     const help = document.createElement('div');
     help.id = 'keys-help';
     help.hidden = true;
-    help.innerHTML = '<div><h3>Presenter shortcuts</h3><p><b>1–8</b> switch page</p><p><b>J</b> / <b>K</b> next / previous section</p><p><b>P</b> presentation mode · <b>Esc</b> exit</p><p><b>← →</b> party · <b>↑ ↓</b> poster (Parties page)</p><p><b>?</b> show / hide this panel</p></div>';
+    help.innerHTML = '<div><h3>Presenter shortcuts</h3><p><b>1–9</b> switch page</p><p><b>J</b> / <b>K</b> next / previous section</p><p><b>P</b> presentation mode · <b>Esc</b> exit</p><p><b>← →</b> party · <b>↑ ↓</b> poster (Parties page)</p><p><b>?</b> show / hide this panel</p></div>';
     document.body.append(help);
     help.addEventListener('click', () => help.hidden = true);
     const hb = document.createElement('button');
@@ -509,4 +509,28 @@
     };
     if (document.querySelector('.em-mode'))
         window.emMorph(null);
+})();
+
+/* V48: polling-error + participation transitions */
+(()=>{const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,EZ='cubic-bezier(.22,.8,.2,1)',$$=s=>[...document.querySelectorAll(s)];let prevSort=null;
+const num=t=>{const m=String(t).match(/^([+−-]?)(\d[\d,]*\.?\d*)(.*)$/);return m?{v:(m[1]==='−'||m[1]==='-'?-1:1)*parseFloat(m[2].replace(/,/g,'')),d:(m[2].split('.')[1]||'').length,sign:m[1],suf:m[3]}:null};
+const place=(seg,prev)=>{const on=seg&&seg.querySelector('.on'),ind=seg&&seg.querySelector('.tr-ind');if(!on||!ind)return prev;const to={x:on.offsetLeft,w:on.offsetWidth},from=prev||to;ind.style.transition='none';ind.style.width=from.w+'px';ind.style.transform=`translateX(${from.x}px)`;void ind.offsetWidth;ind.style.transition='';ind.style.width=to.w+'px';ind.style.transform=`translateX(${to.x}px)`;return to};
+window.peSnap=()=>{const m={};$$('.pe-body .pe-row').forEach(r=>m[r.dataset.name]=r.getBoundingClientRect().top);return m};
+window.peAfter=snap=>{prevSort=place(document.querySelector('[data-ind="pesort"]'),prevSort);if(rm())return;
+ if(snap){$$('.pe-body .pe-row').forEach(r=>{const o=snap[r.dataset.name];if(o==null)return;const d=o-r.getBoundingClientRect().top;if(d)r.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:560,easing:EZ})});return}
+ $$('.pe-tile').forEach((t,i)=>t.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,delay:i*80,easing:EZ,fill:'backwards'}));
+ $$('.pe-hcell').forEach((h,i)=>h.animate([{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'none'}],{duration:460,delay:120+i*60,easing:EZ,fill:'backwards'}));
+ $$('.pe-row').forEach((r,ri)=>r.querySelectorAll('.pe-bar').forEach(b=>{b.style.transformOrigin=b.classList.contains('over')?'0 50%':'100% 50%';b.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:620,delay:380+ri*28,easing:EZ,fill:'backwards'})}));
+ $$('.pe-val').forEach((v,i)=>v.animate([{opacity:0},{opacity:1}],{duration:300,delay:700+Math.floor(i/6)*28,fill:'backwards'}))};
+/* participation: morph bars, province colours, ranking order and numbers between report times */
+const capP=()=>{const q=s=>[...document.querySelectorAll(s)];return{bars:new Map(q('#turnout-time-chart rect[data-tip]').map(r=>[r.dataset.tip.split(' · ')[0],{y:+r.getAttribute('y'),h:+r.getAttribute('height')}])),fills:new Map(q('use[data-turnout-province]').map(u=>[u.dataset.turnoutProvince,u.getAttribute('fill')])),rows:new Map(q('.turnout-rank-row').map(r=>[r.dataset.turnoutProvince,r.getBoundingClientRect().top])),met:new Map(q('.turnout-summary-grid .metric').map(m=>[m.querySelector('small')?.textContent||m.textContent.slice(0,12),m.querySelector('strong')?.textContent])),had:!!document.querySelector('#turnout-time-chart')}};
+const bpp=window.participationPage;
+if(bpp)window.participationPage=function(){const p=capP();bpp();if(rm())return;
+ $$('#turnout-time-chart rect[data-tip]').forEach(r=>{const o=p.bars.get(r.dataset.tip.split(' · ')[0]),y=+r.getAttribute('y'),h=+r.getAttribute('height');r.style.transformBox='fill-box';r.style.transformOrigin='50% 100%';
+  if(o&&h>0)r.animate([{transform:`scaleY(${Math.max(.001,o.h/h)})`},{transform:'none'}],{duration:560,easing:EZ});else r.animate([{transform:'scaleY(0)'},{transform:'none'}],{duration:560,delay:p.had?120:0,easing:EZ,fill:'backwards'})});
+ $$('#turnout-time-chart text').forEach(t=>t.animate([{opacity:0},{opacity:1}],{duration:380,delay:320,fill:'backwards'}));
+ $$('use[data-turnout-province]').forEach(u=>{const o=p.fills.get(u.dataset.turnoutProvince),n=u.getAttribute('fill');if(o&&o!==n)u.animate([{fill:o},{fill:n}],{duration:520,easing:'ease-out'});else if(!o&&p.fills.size===0)u.animate([{opacity:0},{opacity:1}],{duration:420,delay:Math.random()*220,fill:'backwards'})});
+ $$('.turnout-rank-row').forEach(r=>{const o=p.rows.get(r.dataset.turnoutProvince);if(o==null)return;const d=o-r.getBoundingClientRect().top;if(d)r.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:560,easing:EZ})});
+ $$('.turnout-summary-grid .metric').forEach(m=>{const st=m.querySelector('strong');if(!st)return;st.dataset.v8=1;const o=num(p.met.get(m.querySelector('small')?.textContent||m.textContent.slice(0,12))||''),n=num(st.textContent);if(!o||!n||o.v===n.v)return;const t0=performance.now(),my=st._t=Symbol();(function f(now){if(st._t!==my||!st.isConnected)return;const t=Math.min(1,(now-t0)/520),v=o.v+(n.v-o.v)*(1-Math.pow(1-t,3));st.textContent=(v<0?'−':n.sign==='+'?'+':'')+Math.abs(v).toLocaleString('en-GB',{minimumFractionDigits:n.d,maximumFractionDigits:n.d})+n.suf;if(t<1)requestAnimationFrame(f)})(t0)})};
+if(document.querySelector('.pe-board'))window.peAfter(null);
 })();

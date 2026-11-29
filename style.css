@@ -5466,3 +5466,43 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
     .bx-ballot-gallery { grid-template-columns: 1fr; }
     .bx-ballot-zoom img { height: auto; max-height: 70vh; }
 }
+
+.turnout-controls { padding: 10px 14px; }
+.turnout-summary-grid { margin: 14px 0; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.turnout-chart-scroll, .poll-error-scroll { overflow-x: auto; }
+.turnout-history-card .chart { min-width: 760px; width: 100%; }
+.turnout-mini-note { color: var(--muted); font-size: 12px; }
+.turnout-warning { color: #f4ce65; font-size: 13px; margin: 8px 0; }
+.turnout-map-grid { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(230px,1fr); gap: 20px; align-items: start; }
+.turnout-map { width: 100%; display: block; max-height: 530px; }
+.turnout-map-legend { display: flex; flex-wrap: wrap; gap: 9px 14px; margin: 14px 0; font-size: 12px; }
+.turnout-map-legend span, .turnout-rank-row span, .poll-error-key span { display: flex; align-items: center; gap: 7px; }
+.turnout-map-legend i, .turnout-rank-row i, .poll-error-key i { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 auto; }
+.turnout-province.turnout-selected { stroke: #fff; stroke-width: 2; filter: brightness(1.2); }
+.turnout-ranking { max-height: 460px; overflow-y: auto; background: #0a3159; border-radius: 12px; }
+.turnout-rank-head, .turnout-rank-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 12px; width: 100%; }
+.turnout-rank-head { position: sticky; top: 0; z-index: 1; background: #16466e; color: #c5d8eb; font-size: 12px; font-weight: 700; }
+.turnout-rank-row { background: transparent; border: 0; border-bottom: 1px solid #ffffff12; color: #eef5fc; text-align: left; font: inherit; font-size: 13px; cursor: pointer; }
+.turnout-rank-row:hover, .turnout-rank-row.turnout-selected { background: #28577c; }
+.turnout-rank-row small { color: #9db9d2; min-width: 22px; }
+.turnout-rank-row b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.turnout-entry { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; color: #c7d9ea; font-size: 13px; }
+.turnout-entry input { width: 100px; }
+.poll-error-key { display: flex; flex-wrap: wrap; gap: 14px; color: #c7d9ea; font-size: 12px; margin: 13px 0; }
+.err-over { background: #44a6e0; }
+.err-under { background: #ee7464; }
+.poll-error-table { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 690px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.poll-error-table th, .poll-error-table td { padding: 8px 7px; text-align: center; font-size: 14px; border-radius: 5px; }
+.poll-error-table th:first-child { text-align: left; width: 21%; }
+.poll-error-table thead th { font-size: 14px; background: #123f67; }
+.poll-error-table thead th i { display: block; height: 4px; border-radius: 4px; background: var(--party-color); margin-bottom: 7px; }
+.poll-error-table tbody th { font-weight: 500; background: #0b3157; }
+.poll-error-cell { background: rgba(var(--err-color),var(--err-alpha)); color: #fff; font-weight: 600; }
+.poll-error-actual td { color: #c3d8ea; background: #0a3159; }
+.poll-error-table .poll-error-divider { border-left: 3px solid #4d7191; }
+.poll-error-table tfoot th, .poll-error-table tfoot td { border-top: 2px solid #eab00f; font-weight: 800; padding-top: 13px; padding-bottom: 13px; }
+@media (max-width: 800px) {
+    .turnout-summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .turnout-map-grid { grid-template-columns: 1fr; }
+    .turnout-ranking { max-height: 290px; }
+}

@@ -32,7 +32,7 @@ function trendCurve(points) {
     return path;
 }
 function pollTrendComparison(source, keys) {
-    const W = 1500, H = 490, L = 66, R = 1330, T = 56, B = 432, start = '2026-01-01', end = '2026-11-23', call = '2026-10-05';
+    const W = 1500, H = 490, L = 66, R = 1330, T = 56, B = 432, start = '2026-07-01', end = '2026-11-23', call = '2026-10-05';
     const t = d => Date.parse(d + 'T00:00:00Z'), X = d => L + (t(d) - t(start)) / (t(end) - t(start)) * (R - L), Y = v => B - v / 40 * (B - T);
     const series = Object.fromEntries(trendSources.map(n => [n, (window.POLL_TRENDS[n] || []).filter(r => r.date >= start && r.date <= end).slice().sort((a, b) => a.date.localeCompare(b.date))]));
     const rows = series[source], dateLabel = d => new Date(t(d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -43,9 +43,9 @@ function pollTrendComparison(source, keys) {
         const y = Y(v);
         body += line(L, y, R, y, '#a9cfe8', 'stroke-opacity=".14"') + txt(L - 13, y + 5, `${v}%`, { size: 15, anchor: 'end', fill: '#b9d1e6' });
     }
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+    const months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
     months.forEach((m, i) => {
-        const x = X(`2026-${String(i + 1).padStart(2, '0')}-01`);
+        const x = X(`2026-${String(i + 7).padStart(2, '0')}-01`);
         body += line(x, T, x, B, '#a9cfe8', 'stroke-opacity=".07"') + txt(x, B + 27, m, { size: 14, anchor: i === 0 ? 'start' : 'middle', fill: '#b9d1e6' });
     });
     body += txt(R, B + 27, '23 Nov', { size: 14, anchor: 'end', fill: '#b9d1e6' });
