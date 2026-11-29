@@ -151,8 +151,8 @@ function yearFilter(rows) {
 function historyInsights() {
     const v = getRows(h.cls, 'vote', true), s = getRows(h.cls, 'seats', true), a = v.at(-1), b = s.at(-1);
     const mismatch = v.slice(0, -1).map((r, i) => ({ v: r, s: s[i] })).filter(({ v, s }) => Math.abs(v.gap) > 1e-8 && Math.sign(v.gap) !== Math.sign(s.gap));
-    let bars = (r, total) => `<div class="bar-compare">${[['Left', r.l], ['Others', r.o], ['Right', r.r]].map(([k, n]) => `<span style="background:${color(k)};width:${n / total * 100}%">${n / total * 100 > 7 ? fmt(n / total * 100) + '%' : ''}</span>`).join('')}</div>`;
-    return `<div class="analysisgrid sectionspace"><div class="card"><h2>When votes and seats diverge</h2><div class="tablewrap"><table class="data-table"><thead><tr><th>Election</th><th>Vote lead</th><th>Seat lead</th></tr></thead><tbody>${mismatch.map(({ v, s }) => `<tr><td>${v.year}</td><td>${v.gap < 0 ? 'Left' : 'Right'} +${fmt(Math.abs(v.gap))} pp</td><td>${s.gap === 0 ? 'Tie' : (s.gap < 0 ? 'Left' : 'Right') + ' +' + Math.abs(s.gap)}</td></tr>`).join('') || '<tr><td colspan="3">No reversals or ties in this dataset.</td></tr>'}</tbody></table></div></div><div class="card"><h2>2026 representation bonus</h2><p class="tip">Vote share</p>${bars(a, 100)}<p class="tip">Seat share</p>${bars(b, 350)}<table class="data-table"><thead><tr><th>Bloc</th><th>Votes</th><th>Seats</th><th>Bonus</th></tr></thead><tbody>${[['Left', 'l'], ['Others', 'o'], ['Right', 'r']].map(([k, key]) => `<tr><td>${k}</td><td>${fmt(a[key])}%</td><td>${b[key]}</td><td>${sign(b[key] / 350 * 100 - a[key])} pp</td></tr>`).join('')}</tbody></table></div></div>`;
+    let bars = (r, total) => `<div class="bar-compare">${[['Left', r.l], ['Others', r.o], ['Right', r.r]].map(([k, n]) => `<span style="background:${color(k)};width:${n / total * 100}%">${n / total * 100 > 7 ? fmt(n / total * 100, 0) + '%' : ''}</span>`).join('')}</div>`;
+    return `<div class="analysisgrid sectionspace"><div class="card"><h2>When votes and seats diverge</h2><div class="tablewrap"><table class="data-table"><thead><tr><th>Election</th><th>Vote lead</th><th>Seat lead</th></tr></thead><tbody>${mismatch.map(({ v, s }) => `<tr><td>${v.year}</td><td>${v.gap < 0 ? 'Left' : 'Right'} +${fmt(Math.abs(v.gap))} pp</td><td>${s.gap === 0 ? 'Tie' : (s.gap < 0 ? 'Left' : 'Right') + ' +' + Math.abs(s.gap)}</td></tr>`).join('') || '<tr><td colspan="3">No reversals or ties in this dataset.</td></tr>'}</tbody></table></div></div><div class="card"><h2>2026 representation bonus</h2><p class="tip">Vote share</p>${bars(a, 100)}<p class="tip">Seat share</p>${bars(b, 350)}<table class="data-table"><thead><tr><th>Bloc</th><th>Votes</th><th>Seats</th><th>Bonus</th></tr></thead><tbody>${[['Left', 'l'], ['Others', 'o'], ['Right', 'r']].map(([k, key]) => `<tr><td>${k}</td><td>${fmt(a[key], 0)}%</td><td>${b[key]}</td><td>${sign(b[key] / 350 * 100 - a[key])} pp</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 function demoBars(chart, id) {
     const ordering = chart.topic === 'Gender' ? ['Men', 'Women'] : chart.topic === 'Transfers' ? ['PP', 'PSOE', 'Vox', 'Sumar', 'Did not vote', 'Abstained', 'Too young'] : null;
@@ -398,20 +398,42 @@ function updateCoalTiles() {
     });
 }
 function sourcePage() {
-    let groups = [...new Set(D.links.map(l => l[0]))];
-    app.innerHTML = hero('05 / Sources', 'Research library', 'Original charts, polling sources, historical results and tools.', 'SOURCE INDEX') + `` + groups.map(g => `<div class="sourcegroup"><h2>${E(g)}</h2><div class="sourcegrid">${D.links.filter(l => l[0] === g).map(([_, name, desc, url]) => `<a class="sourceitem" href="${E(url)}" target="_blank" rel="noopener"><b>${E(name)} ↗</b><small>${E(desc)}</small></a>`).join('')}</div></div>`).join('') + `<div class="sourcegroup"><h2>Historical governments and provincial maps</h2><div class="sourcegrid">${[['Congress — Investiture votes', 'Official totals for successful and unsuccessful investiture votes.', 'https://www.congreso.es/es/cem/sesiones-de-investidura'], ['Historia Electoral — Historical vote shares', 'National results and party-level parliamentary votes.', 'https://www.historiaelectoral.com/porcentaje.html'], ['Historia Electoral — Investiture and confidence votes', 'Party-by-party investiture votes and the 2018 motion of no confidence.', 'https://www.historiaelectoral.com/inv.html'], ['Mapa Electoral — Basque Country', 'Historical provincial winners used to cross-check the supplied maps.', 'https://mapaelectoral.es/actualidad/pais-vasco-historia-electoral/'], ['Mapa Electoral — Canary Islands', 'Historical winners by constituency.', 'https://mapaelectoral.es/actualidad/canarias-historia-electoral/'], ['Mapa Electoral — Balearic Islands', 'Historical winners by constituency.', 'https://mapaelectoral.es/actualidad/baleares-historia-electoral/'], ['Mapa Electoral — Ceuta and Melilla', 'Historical election winners in both autonomous cities.', 'https://mapaelectoral.es/actualidad/ceuta-melilla-participacion-29n/']].map(([n, d, u]) => `<a class="sourceitem" href="${E(u)}" target="_blank" rel="noopener"><b>${E(n)} ↗</b><small>${E(d)}</small></a>`).join('')}</div></div>`;
+    const newLinks = [
+        ['Participation', 'Ministry of Interior · turnout reports', '2026 provincial snapshots and national updates.', 'https://resultados.29neleccionesgenerales.es/avances?territories.advance=14%3A00'],
+        ['Participation', 'El País · 14:00', 'Historical series from 1979.', 'https://elpais.com/espana/elecciones-generales/2026-11-29/datos-de-participacion-de-las-elecciones-generales-del-29-n.html'],
+        ['Participation', 'El País · 18:00', 'Historical series and reported 68.1% national figure.', 'https://elpais.com/espana/elecciones-generales/2026-11-29/datos-de-participacion-de-las-elecciones-generales-del-29-n-a-las-1800.html'],
+        ['Participation', 'Mapa Electoral · province comparison', '14:00 changes for the ten provinces missing from the supplied snapshot; rounded to one decimal.', 'https://mapaelectoral.es/actualidad/participacion-elecciones-generales-2026/'],
+        ['Participation', 'Estrella Digital · all provinces', '14:00 turnout for the ten provinces missing from the supplied snapshot.', 'https://www.estrelladigital.es/espana/participacion-elecciones-29n-comunidades-provincias-comparativa-2023/20261129150756454084.amp.html'],
+        ['Participation', 'Mapa Electoral · historical resident turnout', 'Final resident-electorate series, 1977–2023, excluding CERA.', 'https://mapaelectoral.es/actualidad/participacion-elecciones-generales-29n-prevision/'],
+        ['Polling error 2023', 'Polling Forecast · final polls', 'Last pre-election estimates for the four major parties.', 'https://www.pollingforecast.com/es/accuracy?lang=en&tab=regional'],
+        ['Polling error 2023', 'Voto Municipal · 2023 polls', 'Cross-check and ElectoPanel estimate of 17 July.', 'https://votomunicipal.es/encuestas/2023/'],
+        ['Polling error 2023', 'Electomanía · Encuestómetro', 'Historical comparison of polling errors.', 'https://electomania.es/encuestometro-23j23/'],
+        ['Polling error 2023', 'Final election results · AS', 'National vote shares after the overseas count.', 'https://as.com/actualidad/politica/espana/elecciones/generales/2023/congreso/']
+    ];
+    const links = [...D.links, ...newLinks];
+    let groups = [...new Set(links.map(l => l[0]))];
+    app.innerHTML = hero('05 / Sources', 'Research library', 'Original charts, polling sources, historical results and tools.', 'SOURCE INDEX') + `` + groups.map(g => `<div class="sourcegroup"><h2>${E(g)}</h2><div class="sourcegrid">${links.filter(l => l[0] === g).map(([_, name, desc, url]) => `<a class="sourceitem" href="${E(url)}" target="_blank" rel="noopener"><b>${E(name)} ↗</b><small>${E(desc)}</small></a>`).join('')}</div></div>`).join('') + `<div class="sourcegroup"><h2>Historical governments and provincial maps</h2><div class="sourcegrid">${[['Congress — Investiture votes', 'Official totals for successful and unsuccessful investiture votes.', 'https://www.congreso.es/es/cem/sesiones-de-investidura'], ['Historia Electoral — Historical vote shares', 'National results and party-level parliamentary votes.', 'https://www.historiaelectoral.com/porcentaje.html'], ['Historia Electoral — Investiture and confidence votes', 'Party-by-party investiture votes and the 2018 motion of no confidence.', 'https://www.historiaelectoral.com/inv.html'], ['Mapa Electoral — Basque Country', 'Historical provincial winners used to cross-check the supplied maps.', 'https://mapaelectoral.es/actualidad/pais-vasco-historia-electoral/'], ['Mapa Electoral — Canary Islands', 'Historical winners by constituency.', 'https://mapaelectoral.es/actualidad/canarias-historia-electoral/'], ['Mapa Electoral — Balearic Islands', 'Historical winners by constituency.', 'https://mapaelectoral.es/actualidad/baleares-historia-electoral/'], ['Mapa Electoral — Ceuta and Melilla', 'Historical election winners in both autonomous cities.', 'https://mapaelectoral.es/actualidad/ceuta-melilla-participacion-29n/']].map(([n, d, u]) => `<a class="sourceitem" href="${E(u)}" target="_blank" rel="noopener"><b>${E(n)} ↗</b><small>${E(d)}</small></a>`).join('')}</div></div>`;
 }
 function calcPage() {
     app.innerHTML = hero('04 / Seat projection', 'ElectoCalculadora', 'Explore provincial seat allocation using Electomanía’s independent calculator.', 'EXTERNAL TOOL') + `<div class="card"><h2>Electomanía 29N election calculator</h2><div class="toolbar"><a class="primary" style="display:inline-block;background:var(--gold);color:#082c50;padding:12px 18px;border-radius:9px;font-weight:700" target="_blank" rel="noopener" href="https://electomania.es/electocalculadora29n/">Open ElectoCalculadora ↗</a></div></div>`;
 }
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let animToken = 0;
+function visualBox(el) {
+    let tx = 0, ty = 0, sx = 1;
+    if (el.getAnimations && el.getAnimations().length) {
+        const t = getComputedStyle(el).transform;
+        if (t && t !== 'none') { const m = new DOMMatrix(t); tx = m.e; ty = m.f; sx = m.a; }
+    }
+    return { tx, ty, sx };
+}
 function snapshot() {
     let m = new Map();
     for (const el of app.querySelectorAll('[data-motion],[data-label],[data-point]')) {
         const kind = el.hasAttribute('data-motion') ? 'motion' : el.hasAttribute('data-label') ? 'label' : 'point';
         let key = el.dataset[kind], id = el.closest('svg')?.id || '';
-        let data = { x: +el.getAttribute('x'), y: +el.getAttribute('y'), w: +el.getAttribute('width'), cx: +el.getAttribute('cx'), cy: +el.getAttribute('cy'), n: +(el.dataset.current ?? el.dataset.value) };
+        const v = visualBox(el);
+        let data = { x: +el.getAttribute('x') + v.tx, y: +el.getAttribute('y') + v.ty, w: +el.getAttribute('width') * v.sx, cx: +el.getAttribute('cx') + v.tx, cy: +el.getAttribute('cy') + v.ty, n: +(el.dataset.current ?? el.dataset.value) };
         m.set(id + '|' + kind + '|' + key, data);
         if (!m.has(kind + '|' + key))
             m.set(kind + '|' + key, data);
@@ -421,63 +443,39 @@ function snapshot() {
     return m;
 }
 function animateCharts(old = new Map()) {
-    const token = ++animToken;
+    ++animToken;
     if (reduced())
         return;
-    const items = [];
+    const EASE = 'cubic-bezier(.215,.61,.355,1)', DUR = 540;
     const nodes = app.querySelectorAll('.chart [data-motion],.chart [data-label],.chart [data-point]');
     for (const el of nodes) {
         const kind = el.hasAttribute('data-motion') ? 'motion' : el.hasAttribute('data-label') ? 'label' : 'point', key = el.dataset[kind], id = el.closest('svg')?.id || '';
         const before = old.get(id + '|' + kind + '|' + key) || old.get(kind + '|' + key);
         if (kind === 'motion') {
-            const x = +el.dataset.x, w = +el.dataset.width;
-            let a = before ? before.x : x, b = before ? before.w : 0;
-            el.setAttribute('x', a);
-            el.setAttribute('width', b);
-            items.push({ el, kind, a, b, x, w });
+            const x = +el.getAttribute('x'), w = +el.getAttribute('width');
+            const a = before ? before.x : x, b = before ? before.w : 0;
+            if (w <= 0 || (a === x && b === w))
+                continue;
+            el.style.transformBox = 'fill-box';
+            el.style.transformOrigin = '0 50%';
+            el.animate([{ transform: `translateX(${a - x}px) scaleX(${b / w})` }, { transform: 'none' }], { duration: DUR, easing: EASE });
         }
         else if (kind === 'label') {
-            const x = +el.getAttribute('x'), n = +el.dataset.value;
-            let a = before ? before.x : x, b = before && Number.isFinite(before.n) ? before.n : n;
-            el.setAttribute('x', a);
-            el.style.opacity = before ? '1' : '0';
-            items.push({ el, kind, a, b, x, n, fade: !before });
+            const x = +el.getAttribute('x');
+            if (before) {
+                const d = before.x - x;
+                if (d)
+                    el.animate([{ transform: `translateX(${d}px)` }, { transform: 'none' }], { duration: DUR, easing: EASE });
+            }
+            else
+                el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR / 2, easing: 'ease-out' });
         }
         else if (before) {
             const x = +el.getAttribute('cx'), y = +el.getAttribute('cy');
-            el.setAttribute('cx', before.cx);
-            el.setAttribute('cy', before.cy);
-            items.push({ el, kind, a: before.cx, b: before.cy, x, y });
+            if (before.cx !== x || before.cy !== y)
+                el.animate([{ transform: `translate(${before.cx - x}px,${before.cy - y}px)` }, { transform: 'none' }], { duration: DUR, easing: EASE });
         }
     }
-    const start = performance.now();
-    function frame(now) {
-        if (token !== animToken)
-            return;
-        let t = Math.min(1, (now - start) / 540), u = 1 - Math.pow(1 - t, 3);
-        for (const i of items) {
-            const e = i.el;
-            if (i.kind === 'motion') {
-                e.setAttribute('x', i.a + (i.x - i.a) * u);
-                e.setAttribute('width', Math.max(0, i.b + (i.w - i.b) * u));
-            }
-            else if (i.kind === 'label') {
-                e.setAttribute('x', i.a + (i.x - i.a) * u);
-                let n = i.b + (i.n - i.b) * u;
-                e.dataset.current = n;
-                e.textContent = fmt(n, +e.dataset.decimals) + e.dataset.suffix;
-                if (i.fade)
-                    e.style.opacity = Math.min(1, t * 2);
-            }
-            else {
-                e.setAttribute('cx', i.a + (i.x - i.a) * u);
-                e.setAttribute('cy', i.b + (i.y - i.b) * u);
-            }
-        }
-        if (t < 1)
-            requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
     for (const chart of app.querySelectorAll('.chart')) {
         if (!old.size)
             chart.animate([{ opacity: .70 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
@@ -503,16 +501,16 @@ function redraw(fn) {
 }
 function page() {
     let p = location.hash.slice(1) || 'history';
-    if (!['history', 'profiles', 'coalition', 'sources', 'calculator', 'polls', 'systems', 'exit', 'trends', 'model', 'parties'].includes(p))
+    if (!['history', 'profiles', 'coalition', 'sources', 'calculator', 'polls', 'systems', 'exit', 'trends', 'model', 'parties', 'participation', 'pollerror'].includes(p))
         p = 'history';
     document.querySelectorAll('.top nav a').forEach(a => {
-        a.classList.toggle('active', (a.dataset.page === p || (['exit', 'trends', 'model'].includes(p) && a.dataset.page === 'polls')));
-        if ((a.dataset.page === p || (['exit', 'trends', 'model'].includes(p) && a.dataset.page === 'polls')))
+        a.classList.toggle('active', (a.dataset.page === p || (['exit', 'trends', 'model', 'pollerror'].includes(p) && a.dataset.page === 'polls')));
+        if ((a.dataset.page === p || (['exit', 'trends', 'model', 'pollerror'].includes(p) && a.dataset.page === 'polls')))
             a.setAttribute('aria-current', 'page');
         else
             a.removeAttribute('aria-current');
     });
-    ({ history: historyPage, profiles: profilePage, coalition: coalitionPage, sources: sourcePage, calculator: calcPage, polls: pollPage, systems: systemsPage, exit: exitPollPage, trends: pollTrendsPage, model: electoralModelPage, parties: V20.partiesPage }[p])();
+    ({ history: historyPage, participation: participationPage, pollerror: pollErrorPage, profiles: profilePage, coalition: coalitionPage, sources: sourcePage, calculator: calcPage, polls: pollPage, systems: systemsPage, exit: exitPollPage, trends: pollTrendsPage, model: electoralModelPage, parties: V20.partiesPage }[p])();
     document.querySelector('#tooltip').hidden = true;
     animateCharts();
     animateTabs();
