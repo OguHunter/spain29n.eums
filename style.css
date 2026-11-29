@@ -5440,6 +5440,20 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .eu-seat.eu-highlighted circle {
     stroke: #fff;
     stroke-width: 2.5;
+    stroke-dasharray: none;
+}
+.eu-map-link {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 3 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+}
+.eu-link-key {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 6px 8px 0;
 }
 .eu-map-outline {
     stroke: #fff;

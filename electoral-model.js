@@ -112,7 +112,7 @@ function emScenarios() {
     ticks.forEach(n => body += txt(X(n), 425, n, { anchor: 'middle', size: 14, fill: n === 176 ? emGold : '#dce7f2' }));
     body += txt((L + R) / 2, 449, 'Seats', { anchor: 'middle', size: 14 });
     const toggle = `<div class="tr-seg em-mode" data-ind="emmode" role="group" aria-label="Scenario view"><i class="tr-ind"></i><button type="button" data-em-view="majority" aria-pressed="${!full}" class="${!full ? 'on' : ''}">Majority</button><button type="button" data-em-view="full" aria-pressed="${full}" class="${full ? 'on' : ''}">Full parliament</button></div>`;
-    const key = full ? `<div class="em-scenario-key">${[['Other 2023 allies', '#ba8aac'], ['PSOE', emRed], ['Junts', color('Junts')], ['PP', emBlue], ['Vox', color('Vox')]].map(([name, col]) => `<span><i style="background:${col}"></i>${E(name)}</span>`).join('')}</div><div class="em-data-note">Smaller 2023 allies grouped; individual seat counts unavailable.</div>` : '';
+    const key = full ? `<div class="em-scenario-key">${[['Other 2023 allies (grouped)', '#ba8aac'], ['PSOE', emRed], ['Junts', color('Junts')], ['PP', emBlue], ['Vox', color('Vox')]].map(([name, col]) => `<span><i style="background:${col}"></i>${E(name)}</span>`).join('')}</div>` : '';
     return emCard('Possible outcomes', 'em-scenarios', svg('em-scenarios', W, H, body) + key, toggle);
 }
 
@@ -161,18 +161,16 @@ function emHistoricalRace() {
     return emCard('2023 · Who finished first?', 'em-2023-race', svg('em-2023-race', W, H, body));
 }
 
-const emQuestion = { overview: 'Can PP + Vox win a majority on their own?', seats: 'How many seats could PP + Vox win?', first: 'Who is most likely to finish first?', scenarios: 'What would each outcome look like?', check: 'How did the same model do in 2023?' };
 function emHero() {
     const tile = (label, big, cls, sub) => `<div class="em-tile"><span>${label}</span><strong class="em-big ${cls}">${big}</strong><small>${sub}</small></div>`;
     return `<section class="card em-hero"><div class="em-tiles">${tile('2026 model', '87%', 'blue', 'chance of 176+ seats<br>83% in the final forecast')}${tile('Polling average', '49%', '', 'of the vote<br>about 46–47% is enough')}${tile('2023 check', '170', 'gold', 'seats actually won<br>the model said 177 (55% chance)')}</div></section>`;
 }
 function emViewHTML(view) {
-    const q = `<p class="em-q"><i></i>${E(emQuestion[view])}</p>`;
-    if (view === 'overview') return q + emHero() + emMajorities(['2023', '2026']);
-    if (view === 'seats') return q + emMajorityDistribution();
-    if (view === 'first') return q + emGap();
-    if (view === 'scenarios') return q + emScenarios();
-    return q + emReference() + emHistoricalRace();
+    if (view === 'overview') return emHero() + emMajorities(['2023', '2026']);
+    if (view === 'seats') return emMajorityDistribution();
+    if (view === 'first') return emGap();
+    if (view === 'scenarios') return emScenarios();
+    return emReference() + emHistoricalRace();
 }
 function emTabsHTML() {
     return `<div class="em-toolbar"><div class="tr-seg em-nav" data-ind="emview" role="tablist" aria-label="Model sections"><i class="tr-ind"></i>${emViews.map(([id, name], i) => `<button type="button" role="tab" data-em-tab="${id}" class="${electoralModelState.view === id ? 'on' : ''}" aria-selected="${electoralModelState.view === id}"><b>${i + 1}</b>${name}</button>`).join('')}</div></div>`;

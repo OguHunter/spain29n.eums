@@ -2,7 +2,7 @@ window.V20 = (() => {
     const D = window.PARLIAMENT_DATA, A = window.CAMPAIGN_ASSETS, M = D.meta;
     const years = [...new Set(D.rows.map(r => r.year))], byYear = Object.fromEntries(years.map(y => [y, D.rows.filter(r => r.year === y)]));
     const filters = [['all', 'All parties'], ['PSOE', 'PSOE'], ['PP', 'PP'], ['Vox', 'Vox'], ['Podemos', 'Podemos'], ['Frente Amplio', 'Frente Amplio'], ['alternative-left', 'Alternative left'], ['centre-left', 'Centre-left'], ['centre', 'Centre'], ['centre-right', 'Centre-right'], ['far-right', 'Far right'], ['regional', 'Regional parties'], ['basque-left', 'Basque left'], ['basque-right', 'Basque right'], ['catalan-left', 'Catalan left'], ['catalan-right', 'Catalan right'], ['independence', 'Pro-independence']];
-    let selected = 'all', detailYear = '2023', partySearch = '', partyScope = 'all', posterIndex = {}, expanded = new Set();
+    let selected = 'all', partySearch = '', partyScope = 'all', posterIndex = {}, expanded = new Set();
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const num = n => n == null ? '—' : n.toLocaleString('en-GB'), pct = r => r.projection ? (r.voteShare == null ? '—' : r.voteShare.toFixed(1) + '%') : (100 * r.votes / r.valid).toFixed(2) + '%';
     const match = (r, k = selected) => k === 'all' || (D.lineages[k] ? D.lineages[k].includes(r.id) : k === 'regional' ? !!M[r.id].region : k === 'independence' ? r.independent : M[r.id].region === k || r.ideology === k);
@@ -67,10 +67,6 @@ window.V20 = (() => {
     function button(k, n) {
         return `<button type="button" data-v20-filter="${esc(k)}" class="${selected === k ? 'active' : ''}" aria-pressed="${selected === k}">${esc(n)}</button>`;
     }
-    function detail() {
-        let rows = visibleRows(detailYear).slice().sort((a, b) => Number(match(b)) - Number(match(a)) || b.seats - a.seats);
-        return `<div class="v20-detail-header"><strong>${esc(detailYear)} · ${detailYear === '2026*' ? 'ElectoPromedio projection' : 'elected Congress'}</strong><span>${count(detailYear)} / 350 highlighted</span><label>Election <select id="v20-election">${years.map(y => `<option ${y === detailYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select></label></div><div class="v20-table-wrap"><table class="v20-table"><thead><tr><th>Party / electoral list</th><th>Seats</th><th>Votes</th><th>${detailYear === '2026*' ? 'Estimated vote share' : 'Vote share'}</th><th>Family</th></tr></thead><tbody>${rows.map(r => `<tr class="${match(r) ? '' : 'v20-detail-muted'}"><td><span class="v20-table-party"><span class="v24-party-swatch" style="background:${esc(M[r.id].color)}" aria-hidden="true"></span> <span>${esc(M[r.id].name)} <small>${esc(shortName(r))}</small></span></span></td><td>${r.seats}</td><td>${num(r.votes)}</td><td>${pct(r)}</td><td>${esc(label(r.ideology))}${r.note ? ` <span tabindex="0" title="${esc(r.note)}" aria-label="${esc(r.note)}">ⓘ</span>` : ''}${r.components?.length > 1 ? `<small style="display:block;color:#b4cce0">${esc(r.components.map(x => x.id + ' ' + x.seats).join(' · '))}</small>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
-    }
     function explanation() {
         if (selected === 'Frente Amplio')
             return 'FA includes historical parties and joint lists involving its components. In 2015 only the 27 allied Podemos confluence seats count, not the 42 standalone seats. UP and Sumar count in full; the 2026 FV joint list also overlaps the Podemos lineage.';
@@ -85,7 +81,7 @@ window.V20 = (() => {
         return 'Standalone territorial lists, not regional wings already counted within nationwide alliances.';
     }
     function historyPanel() {
-        return `<section class="card v20-history" id="v20-history"><div class="charthead"><div><h2>The evolution of Parliament</h2></div>${exportButton('full-parliament-history')}</div><div class="v20-controls"><label>Party lineages</label><div class="v20-filter-row">${filters.slice(0, 6).map(f => button(...f)).join('')}</div><label>National ideology</label><div class="v20-filter-row">${filters.slice(6, 11).map(f => button(...f)).join('')}</div><label>Territorial politics</label><div class="v20-filter-row">${filters.slice(11).map(f => button(...f)).join('')}</div></div><div class="v20-svg-scroll">${svgChart()}</div><details class="v20-breakdown"><summary>Explore election-by-election party breakdown</summary><div id="v20-detail">${detail()}</div></details></section>`;
+        return `<section class="card v20-history" id="v20-history"><div class="charthead"><div><h2>The evolution of Parliament</h2></div>${exportButton('full-parliament-history')}</div><div class="v20-controls"><label>Party lineages</label><div class="v20-filter-row">${filters.slice(0, 6).map(f => button(...f)).join('')}</div><label>National ideology</label><div class="v20-filter-row">${filters.slice(6, 11).map(f => button(...f)).join('')}</div><label>Territorial politics</label><div class="v20-filter-row">${filters.slice(11).map(f => button(...f)).join('')}</div></div><div class="v20-svg-scroll">${svgChart()}</div></section>`;
     }
     function updateFilter(k) {
         const splitChange = (selected === 'Frente Amplio') !== (k === 'Frente Amplio');
@@ -120,7 +116,7 @@ window.V20 = (() => {
                     t.animate([{ transform: `translateY(${delta}px)`, opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 420 });
                 });
             }
-            root.querySelector('#v20-detail').innerHTML = detail();
+
             return;
         }
         chart.setAttribute('aria-label', 'Historical Congress composition; ' + label(k));
@@ -139,7 +135,7 @@ window.V20 = (() => {
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
                 t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
         }
-        root.querySelector('#v20-detail').innerHTML = detail();
+
     }
     function gallery(p) {
         let entries = A.parties[p.id].posters || [], items = entries.filter(x => x.file), slides = items.length ? items : entries.length ? entries : [{}];
@@ -231,17 +227,6 @@ window.V20 = (() => {
         if (rect) {
             let box = rect.getBoundingClientRect();
             showtip(rect, e.clientX || box.x + box.width / 2, e.clientY || box.y + box.height / 2);
-            let g = rect.parentElement;
-            detailYear = g.dataset.v20Year;
-            let detailEl = document.querySelector('#v20-detail');
-            if (detailEl)
-                detailEl.innerHTML = detail();
-        }
-    });
-    document.addEventListener('change', e => {
-        if (e.target.id === 'v20-election') {
-            detailYear = e.target.value;
-            document.querySelector('#v20-detail').innerHTML = detail();
         }
     });
     document.addEventListener('input', e => {
@@ -301,7 +286,7 @@ window.V20 = (() => {
     }
     function stageHTML(p, list) {
         const sl = slidesOf(p), n = sl.length, c = curOf(p), groups = PARTY_EU[p.eu] || [], real = sl.filter(x => x.file).length, i = list.findIndex(x => x.id === p.id);
-        return `<div class="pd-info"><div class="pd-badge">${logoHTML(partyLogo(p), p.id)}</div><h2>${esc(p.name)}</h2><div class="v20-eu">${groups.length ? groups.map(groupBadge).join('') : ''}</div><p class="pd-meta">${p.major ? 'Major party' : 'Minor party'} · ${real ? real + ' campaign image' + (real === 1 ? '' : 's') : 'Campaign material pending'}</p><div class="pd-cap" id="pd-cap">${caption(sl[c], p)}</div><div class="pd-actions"><button type="button" data-deck-flip="-1" aria-label="Previous poster"${n < 2 ? ' disabled' : ''}>‹</button><span class="pd-count" id="pd-count">${c + 1} / ${n}</span><button type="button" data-deck-flip="1" aria-label="Next poster"${n < 2 ? ' disabled' : ''}>›</button>${sl[c].file ? '<button type="button" class="pd-zoom" data-deck-zoom="1">⤢ Enlarge</button>' : ''}</div><p class="pd-keys"><b>←</b><b>→</b> party <b>↑</b><b>↓</b> poster · ${i + 1} of ${list.length}</p></div><div class="pd-deck" data-deck-front="1" aria-label="Poster deck">${sl.map((s, k) => `<figure class="pd-card" style="--pos:${(k - c + n) % n}${s.file ? `;--img:url('${esc(s.file)}')` : ''}">${s.file ? `<img src="${esc(s.file)}" alt="${esc(p.name + ' — ' + (s.title || 'poster'))}" draggable="false">` : `<div class="v20-poster-placeholder"><span class="v20-poster-icon" aria-hidden="true">▧</span><strong>${esc(s.title || 'Campaign poster')}</strong><small>Campaign artwork pending</small></div>`}</figure>`).join('')}</div>`;
+        return `<div class="pd-info"><div class="pd-badge">${logoHTML(partyLogo(p), p.id)}</div><h2>${esc(p.name)}</h2><div class="v20-eu">${groups.length ? groups.map(groupBadge).join('') : ''}</div><div class="pd-cap" id="pd-cap">${caption(sl[c], p)}</div><div class="pd-actions"><button type="button" data-deck-flip="-1" aria-label="Previous poster"${n < 2 ? ' disabled' : ''}>‹</button><span class="pd-count" id="pd-count">${c + 1} / ${n}</span><button type="button" data-deck-flip="1" aria-label="Next poster"${n < 2 ? ' disabled' : ''}>›</button>${sl[c].file ? '<button type="button" class="pd-zoom" data-deck-zoom="1">⤢ Enlarge</button>' : ''}</div></div><div class="pd-deck" data-deck-front="1" aria-label="Poster deck">${sl.map((s, k) => `<figure class="pd-card" style="--pos:${(k - c + n) % n}${s.file ? `;--img:url('${esc(s.file)}')` : ''}">${s.file ? `<img src="${esc(s.file)}" alt="${esc(p.name + ' — ' + (s.title || 'poster'))}" draggable="false">` : `<div class="v20-poster-placeholder"><span class="v20-poster-icon" aria-hidden="true">▧</span><strong>${esc(s.title || 'Campaign poster')}</strong><small>Campaign artwork pending</small></div>`}</figure>`).join('')}</div>`;
     }
     function placeInd(anim) {
         const t = document.querySelector('.pd-track'), on = t && t.querySelector('.pd-chip.on'), ind = t && t.querySelector('.pd-ind');
